@@ -15,7 +15,7 @@ export default function ProductsPage() {
             Our Products
           </h1>
           <p className="anim-fade-up anim-delay-1 max-w-2xl mx-auto text-gray-300 text-sm md:text-lg leading-relaxed">
-            From open-source data tools to client-commissioned applications — everything we build is engineered to last.
+            Open-source data and AI tools we build and maintain, plus the other apps we&apos;ve built.
           </p>
           <div className="anim-fade-up anim-delay-2 flex items-center justify-center gap-6 mt-4">
             <div className="flex items-center gap-2 text-xs text-gray-400">

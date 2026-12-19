@@ -164,7 +164,7 @@ const PRODUCTS: Product[] = [
     description: "Built for doctors who do home visits and clinic consultations. Doctor App gives independent practitioners a clean, fast way to manage patient records, track vitals, log visit notes, store documents and maintain full history across every patient interaction. Authentication and backend fully maintained by WillowVibe.",
     illustration: "/doctor.svg",
     category: "Healthcare Technology",
-    badge: "Client Project",
+    badge: "App we built",
     status: "In Development",
     statusColor: "bg-amber-500",
     accent: "from-emerald-950/40 to-black",
@@ -191,7 +191,7 @@ const PRODUCTS: Product[] = [
     description: "A web app that calculates a Korean Saju (Four Pillars) birth chart, gives a free snapshot, and sells paid reports that a human reviews before delivery. Built and maintained by WillowVibe.",
     illustration: "/cosmicsaju.webp",
     category: "Astrology Web App",
-    badge: "Client Project",
+    badge: "App we built",
     status: "Live",
     statusColor: "bg-emerald-500",
     accent: "from-violet-950/40 to-black",
@@ -207,7 +207,7 @@ const PRODUCTS: Product[] = [
       "Built and maintained by WillowVibe",
       "Live web app at cosmicsaju.com",
     ],
-    tags: ["Web App", "Astrology", "Korean Saju", "Client Work"],
+    tags: ["Web App", "Astrology", "Korean Saju"],
   },
   {
     id: 7,
@@ -216,7 +216,7 @@ const PRODUCTS: Product[] = [
     description: "An e-commerce storefront for kurtis, kurti sets, salwars and office wear. Built by WillowVibe.",
     illustration: "/dikshithra.webp",
     category: "E-commerce",
-    badge: "Client Project",
+    badge: "App we built",
     status: "Live",
     statusColor: "bg-emerald-500",
     accent: "from-rose-950/40 to-black",
@@ -375,11 +375,12 @@ export function ProductGrid() {
         onSelect={setSelected}
       />
 
-      {/* Client work */}
+      {/* Other apps. These were labelled "Client Project"; set a card's badge
+          back to "Client Project" only where a paying client commissioned it. */}
       <ProductSection
-        title="Client work"
-        subtitle="Products we build and run for our clients."
-        products={PRODUCTS.filter((product) => product.badge === "Client Project")}
+        title="Other apps we've built"
+        subtitle="Web and mobile apps we've designed, built and run, beyond our data work."
+        products={PRODUCTS.filter((product) => product.badge !== "Free and Open Source")}
         onSelect={setSelected}
       />
 

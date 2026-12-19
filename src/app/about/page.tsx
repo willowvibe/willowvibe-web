@@ -5,10 +5,30 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
+import { BOOKING_URL } from "@/lib/site";
+import { TrackedLink } from "@/components/TrackedLink";
 
 const MotionImage = motion(Image);
 
-const TEAM = [
+type TeamMember = {
+  id: number;
+  name: string;
+  role: string;
+  focus: string;
+  bio: string;
+  keywords: string[];
+  theme: string;
+  floatDelay: number;
+  floatDuration: number;
+  /** TODO(harish): path to a real headshot in /public, e.g. "/team/harish.webp". Empty = no photo shown. */
+  photo: string;
+  /** TODO(harish): full LinkedIn profile URL. Empty = no link shown. */
+  linkedin: string;
+};
+
+// TODO(harish): add each person's years of experience and past employers or
+// projects to `bio`. Buyers check the people behind a fixed-price engagement.
+const TEAM: TeamMember[] = [
   {
     id: 1,
     name: "Harish Nagari Gurumoorthy",
@@ -19,6 +39,8 @@ const TEAM = [
     theme: "cyan",
     floatDelay: 0,
     floatDuration: 4,
+    photo: "",
+    linkedin: "",
   },
   {
     id: 2,
@@ -30,6 +52,8 @@ const TEAM = [
     theme: "purple",
     floatDelay: 1.2,
     floatDuration: 5,
+    photo: "",
+    linkedin: "",
   },
   {
     id: 3,
@@ -41,6 +65,8 @@ const TEAM = [
     theme: "emerald",
     floatDelay: 0.6,
     floatDuration: 4.5,
+    photo: "",
+    linkedin: "",
   },
 ];
 
@@ -131,7 +157,7 @@ function ArrowHead({ color, points, delay }: { color: string; points: string; de
   );
 }
 
-function BubbleCard({ member, size = "md" }: { member: typeof TEAM[0]; size?: "md" | "lg" }) {
+function BubbleCard({ member, size = "md" }: { member: TeamMember; size?: "md" | "lg" }) {
   const [showBio, setShowBio] = useState(false);
   const t = THEME[member.theme];
   const sizeClasses =
@@ -178,6 +204,15 @@ function BubbleCard({ member, size = "md" }: { member: typeof TEAM[0]; size?: "m
 
         {/* Content */}
         <div className="flex flex-col items-center gap-1.5 px-4 text-center z-10">
+          {member.photo && (
+            <Image
+              src={member.photo}
+              alt=""
+              width={48}
+              height={48}
+              className={`w-12 h-12 rounded-full object-cover border ${t.border}`}
+            />
+          )}
           <h3 className="text-white font-extrabold text-xs md:text-sm leading-tight">
             {member.name.split(" ").slice(0, 2).join(" ")}
           </h3>
@@ -225,7 +260,26 @@ function BubbleCard({ member, size = "md" }: { member: typeof TEAM[0]; size?: "m
             <p className={`text-sm font-bold bg-gradient-to-r ${t.gradient} bg-clip-text text-transparent`}>
               {member.role} — {member.focus}
             </p>
+            {member.photo && (
+              <Image
+                src={member.photo}
+                alt={`Photo of ${member.name}`}
+                width={96}
+                height={96}
+                className={`w-24 h-24 rounded-full object-cover border-2 ${t.border}`}
+              />
+            )}
             <p className="text-gray-300 text-sm leading-relaxed">{member.bio}</p>
+            {member.linkedin && (
+              <a
+                href={member.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`text-sm font-bold ${t.text} hover:underline`}
+              >
+                LinkedIn profile
+              </a>
+            )}
             <div className="flex flex-wrap gap-1.5 mt-1">
               {member.keywords.map((k) => (
                 <span key={k} className={`text-xs font-mono px-2 py-1 rounded border ${t.badge} ${t.text}`}>
@@ -379,9 +433,24 @@ export default function AboutPage() {
           <p className="text-sm md:text-lg text-gray-400 mb-5 md:mb-8 leading-relaxed">
             Stop struggling with unreliable data. Partner with our engineers to build a resilient data architecture that scales with your business.
           </p>
-          <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 bg-cyan-400 text-black font-bold rounded-lg hover:scale-105 transition-all text-sm md:text-base">
-            Let&apos;s Talk Data <ArrowRight size={16} />
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <TrackedLink
+              href={BOOKING_URL}
+              event="book_call_click"
+              props={{ location: "about-cta" }}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 bg-cyan-400 text-black font-bold rounded-lg hover:scale-105 transition-all text-sm md:text-base"
+            >
+              Book a 30-minute call <ArrowRight size={16} />
+            </TrackedLink>
+            <Link
+              href="/case-studies"
+              className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 border border-white/15 text-gray-200 font-bold rounded-lg hover:border-cyan-400 hover:text-white transition-all text-sm md:text-base"
+            >
+              See our case studies
+            </Link>
+          </div>
         </div>
       </section>
 
