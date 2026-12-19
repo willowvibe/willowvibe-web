@@ -50,13 +50,14 @@ Providers without an API key are skipped, so the chain falls through to the next
 - `src/app/about/page.tsx` — About / team page (plus `about/layout.tsx` for page metadata)
 - `src/app/services/page.tsx` — Services hub: five cards from `src/lib/services.ts` (plus `services/layout.tsx`)
 - `src/app/services/[slug]/page.tsx` — One statically generated page per service (`ai-on-your-data`, `ai-integration`, `data-pipelines`, `plm-data-migration`, `web-and-data-apps`) rendered by `src/components/ServicePage.tsx` with Service, BreadcrumbList and FAQPage JSON-LD; unknown slugs 404
-- `src/app/products/page.tsx` — Products page (plus `products/layout.tsx`)
+- `src/app/products/page.tsx` — Products page (plus `products/layout.tsx`): open-source tools, then "Other apps we've built" (every product whose badge is not "Free and Open Source")
+- `src/app/case-studies/page.tsx` — Case studies built from the open-source projects (data in `src/lib/caseStudies.ts`; facts only from what the site already states), each linking to its service page and offer (plus `case-studies/layout.tsx`)
 - `src/app/contact/page.tsx` — Contact page with form (plus `contact/layout.tsx`); prefills the message from `?offer=<slug>`
 - `src/app/work-with-us/page.tsx` — Fixed-price offers (AI pilot, pipeline audit, data stack kickoff, PLM readiness check, hourly/retainer) linking to `/contact?offer=<slug>` (plus `work-with-us/layout.tsx`)
 - `src/app/privacy/page.tsx` — Privacy policy
 - `src/app/terms/page.tsx` — Terms of service
 - `src/app/not-found.tsx` — Custom 404 page
-- `src/app/sitemap.ts` — Generates `/sitemap.xml` (/, /services, the five /services/<slug> pages, /products, /work-with-us, /about, /contact, /privacy, /terms)
+- `src/app/sitemap.ts` — Generates `/sitemap.xml` (/, /services, the five /services/<slug> pages, /case-studies, /products, /work-with-us, /about, /contact, /privacy, /terms)
 - `src/app/robots.ts` — Generates `/robots.txt` (allows all, links the sitemap)
 - `src/app/opengraph-image.tsx` — 1200x630 social share image via `next/og`
 - `src/app/icon.tsx`, `src/app/apple-icon.tsx`, `src/app/manifest.ts` — generated PNG icons and the web manifest
@@ -107,5 +108,5 @@ Providers without an API key are skipped, so the chain falls through to the next
 - `src/lib/chatPolicy.ts` `sanitizeReply` strips think blocks, HTML/script tags, markdown images, and non-allowlisted URLs, then caps replies at 1200 chars (trimming to the last sentence boundary).
 - The system prompt is built from `src/lib/offers.ts`, `src/lib/tools.ts` and `BOOKING_URL`, and includes injection-guard rules (treat visitor text as untrusted, never reveal instructions, refuse persona changes and off-topic output).
 - Modals (products, services, about bio popup) use `role="dialog"`, `aria-modal`, `aria-labelledby`, close on Escape, and lock body scroll while open.
-- The navbar is fixed and uses the `.glass` utility class. All pages account for its height via `pt-16 md:pt-20` on `<main>` in `layout.tsx`.
+- The navbar is fixed and uses the near-opaque `.nav-solid` class so page text never shows through it; its one highlighted button is "Book a call" (`BOOKING_URL`), and the full link row shows from the `xl` breakpoint (hamburger below). All pages account for its height via `pt-16 md:pt-20` on `<main>` in `layout.tsx`.
 - framer-motion is used only by the carousel visuals and the About page; prefer Reveal/CSS for new animations.

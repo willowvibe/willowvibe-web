@@ -96,8 +96,9 @@ function OfferCard({ offer, index }: { offer: Offer & OfferStyle; index: number 
   return (
     <Reveal
       as="article"
+      id={offer.slug}
       delay={index * 80}
-      className={`group relative flex flex-col rounded-2xl bg-neutral-900 border ${offer.border} ${offer.glow} overflow-hidden`}
+      className={`group relative flex flex-col scroll-mt-24 rounded-2xl bg-neutral-900 border ${offer.border} ${offer.glow} overflow-hidden`}
     >
       <div className={`relative p-6 border-b border-white/5 bg-gradient-to-br ${offer.accent}`}>
         {offer.badge && (

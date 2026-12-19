@@ -1,4 +1,4 @@
-import { Server, Clock, ArrowRight } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { BOOKING_URL } from "@/lib/site";
@@ -65,40 +65,26 @@ function CoreCapabilitiesIDE() {
   );
 }
 
+const FIRST_STEP = OFFERS.find((offer) => offer.slug === "pipeline-audit");
+
 export default function Home() {
   return (
     <div className="flex flex-col items-center min-h-screen bg-neutral-950 text-white overflow-x-hidden selection:bg-cyan-400/30">
 
       {/* 1. HERO */}
-      <section className="relative w-full max-w-7xl mx-auto px-4 pt-8 pb-2 md:pt-24 md:pb-8 text-left">
+      <section className="relative w-full max-w-7xl mx-auto px-4 pt-8 pb-6 md:pt-12 md:pb-10 text-left">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-600/10 rounded-full blur-[120px] -z-10 animate-pulse" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12 w-full">
           <div className="flex flex-col items-center md:items-start text-center md:text-left w-full md:w-1/2">
-            <div className="w-full max-w-xl mx-auto md:mx-0 relative mb-6 md:mb-8 pt-2 md:pt-8">
-              <div className="absolute left-0 right-0 top-1/2 h-px bg-white/10 -translate-y-1/2 z-0 mt-3">
-                <div className="h-full bg-cyan-400 anim-scan" style={{ width: "30%" }} />
-              </div>
-              <div className="flex items-center justify-between w-full relative z-10">
-                {["INGESTION", "TRANSFORMATION", "INTELLIGENCE"].map((step) => (
-                  <div key={step} className="flex flex-col items-center gap-2 md:gap-4 bg-neutral-950 px-1 md:px-2 py-2 md:py-4 rounded-full">
-                    <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-cyan-400 flex items-center justify-center bg-black">
-                      <Server className="text-cyan-400 w-4 h-4 md:w-5 md:h-5" />
-                    </div>
-                    <span className="text-[9px] md:text-xs font-mono text-cyan-400 tracking-wider">{step}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <h1 className="anim-fade-up text-3xl md:text-5xl lg:text-6xl font-extrabold mb-4 md:mb-6 tracking-tight">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-4 md:mb-6 tracking-tight">
               Data engineering and AI on your own data.{" "}
               <span className="block bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-                Fixed scope, fixed price.
+                Fixed scope, fixed quote.
               </span>
             </h1>
 
-            <p className="anim-fade-up anim-delay-1 text-sm md:text-lg text-gray-300 mb-6 md:mb-8 leading-relaxed font-light">
+            <p className="text-sm md:text-lg text-gray-300 mb-6 md:mb-8 leading-relaxed font-light">
               Pipelines, document Q&amp;A and PLM data work for small teams. Every engagement is built on open-source tools we&apos;ve shipped, so you can inspect the work first.
             </p>
 
@@ -114,10 +100,10 @@ export default function Home() {
                 Book a 30-minute call <ArrowRight size={16} />
               </TrackedLink>
               <Link
-                href="/work-with-us"
+                href={FIRST_STEP ? `/work-with-us#${FIRST_STEP.slug}` : "/work-with-us"}
                 className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 md:px-6 md:py-3 border border-white/15 text-gray-200 font-bold rounded-lg hover:border-cyan-400 hover:text-white hover:scale-105 transition-all text-sm"
               >
-                See the offers
+                {FIRST_STEP ? `Start with a ${offerPrice(FIRST_STEP)} audit` : "See the offers"}
               </Link>
             </div>
           </div>
@@ -143,7 +129,13 @@ export default function Home() {
         <div className="w-full relative flex overflow-hidden">
           <div className="marquee flex w-max gap-6 md:gap-24 whitespace-nowrap px-4 md:px-12">
             {[...TOOLS, ...TOOLS].map((tech, i) => (
-              <span key={i} className="text-[10px] md:text-base font-mono font-bold text-gray-400 tracking-widest uppercase">{tech}</span>
+              <span
+                key={i}
+                aria-hidden={i >= TOOLS.length ? true : undefined}
+                className="text-[10px] md:text-base font-mono font-bold text-gray-400 tracking-widest uppercase"
+              >
+                {tech}
+              </span>
             ))}
           </div>
         </div>
@@ -169,7 +161,7 @@ export default function Home() {
           {OFFERS.map((offer, index) => (
             <Reveal key={offer.slug} delay={index * 80}>
               <Link
-                href="/work-with-us"
+                href={`/work-with-us#${offer.slug}`}
                 aria-label={`${offer.name}: ${offerPrice(offer)}, ${offer.duration}. ${offer.audience}`}
                 className="group flex h-full flex-col rounded-xl bg-neutral-900 border border-white/10 p-5 hover:border-cyan-400/40 transition-colors"
               >
