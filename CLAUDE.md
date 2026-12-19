@@ -50,6 +50,7 @@ Providers without an API key are skipped, so the chain falls through to the next
 - `src/app/about/page.tsx` — About / team page (plus `about/layout.tsx` for page metadata)
 - `src/app/services/page.tsx` — Services hub: five cards from `src/lib/services.ts` (plus `services/layout.tsx`)
 - `src/app/services/[slug]/page.tsx` — One statically generated page per service (`ai-on-your-data`, `ai-integration`, `data-pipelines`, `plm-data-migration`, `web-and-data-apps`) rendered by `src/components/ServicePage.tsx` with Service, BreadcrumbList and FAQPage JSON-LD; unknown slugs 404
+- `src/app/insights/page.tsx` — Insights hub listing `ARTICLES` from `src/lib/insights.ts`; each article is a server page at `src/app/insights/<slug>/page.tsx` rendered through `src/components/ArticleLayout.tsx` (breadcrumb, author/date meta, CTA to the related service and booking link, Article + BreadcrumbList JSON-LD). New articles: add an entry to `ARTICLES`, a page folder, and the URL to `sitemap.ts`
 - `src/app/products/page.tsx` — Products page (plus `products/layout.tsx`): open-source tools, then "Other apps we've built" (every product whose badge is not "Free and Open Source")
 - `src/app/case-studies/page.tsx` — Case studies built from the open-source projects (data in `src/lib/caseStudies.ts`; facts only from what the site already states), each linking to its service page and offer (plus `case-studies/layout.tsx`)
 - `src/app/contact/page.tsx` — Contact page with form (plus `contact/layout.tsx`); prefills the message from `?offer=<slug>`
@@ -57,7 +58,7 @@ Providers without an API key are skipped, so the chain falls through to the next
 - `src/app/privacy/page.tsx` — Privacy policy
 - `src/app/terms/page.tsx` — Terms of service
 - `src/app/not-found.tsx` — Custom 404 page
-- `src/app/sitemap.ts` — Generates `/sitemap.xml` (/, /services, the five /services/<slug> pages, /case-studies, /products, /work-with-us, /about, /contact, /privacy, /terms)
+- `src/app/sitemap.ts` — Generates `/sitemap.xml` (/, /services, the five /services/<slug> pages, /case-studies, /insights and each article, /products, /work-with-us, /about, /contact, /privacy, /terms)
 - `src/app/robots.ts` — Generates `/robots.txt` (allows all, links the sitemap)
 - `src/app/opengraph-image.tsx` — 1200x630 social share image via `next/og`
 - `src/app/icon.tsx`, `src/app/apple-icon.tsx`, `src/app/manifest.ts` — generated PNG icons and the web manifest
