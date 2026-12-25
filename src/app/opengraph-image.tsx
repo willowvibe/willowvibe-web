@@ -15,7 +15,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#000000",
+          background: "#0a120e",
           color: "#ffffff",
           fontFamily: "sans-serif",
           padding: "80px",
@@ -26,7 +26,7 @@ export default function OpengraphImage() {
             fontSize: 72,
             fontWeight: 800,
             letterSpacing: "-0.02em",
-            color: "#00f0ff",
+            color: "#7fd8a8",
             textAlign: "center",
           }}
         >

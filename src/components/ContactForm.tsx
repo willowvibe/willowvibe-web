@@ -54,8 +54,8 @@ export function ContactForm({ initialMessage = "", offer = "none" }: { initialMe
 
                 {status === "success" ? (
                     <div className="flex flex-col items-center justify-center py-10 text-center gap-4">
-                        <div className="w-14 h-14 rounded-full bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center">
-                            <CheckCircle className="w-7 h-7 text-cyan-400" />
+                        <div className="w-14 h-14 rounded-full bg-brand-400/10 border border-brand-400/30 flex items-center justify-center">
+                            <CheckCircle className="w-7 h-7 text-brand-400" />
                         </div>
                         <div>
                             <h3 className="text-lg font-bold text-white mb-1">Message Sent!</h3>

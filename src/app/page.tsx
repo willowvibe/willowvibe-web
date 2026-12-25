@@ -69,17 +69,17 @@ const FIRST_STEP = OFFERS.find((offer) => offer.slug === "pipeline-audit");
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center min-h-screen bg-neutral-950 text-white overflow-x-hidden selection:bg-cyan-400/30">
+    <div className="flex flex-col items-center min-h-screen bg-neutral-950 text-white overflow-x-hidden selection:bg-brand-400/30">
 
       {/* 1. HERO */}
       <section className="relative w-full max-w-7xl mx-auto px-4 pt-8 pb-6 md:pt-12 md:pb-10 text-left">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-600/10 rounded-full blur-[120px] -z-10 animate-pulse" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-600/10 rounded-full blur-[120px] -z-10 animate-pulse" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12 w-full">
           <div className="flex flex-col items-center md:items-start text-center md:text-left w-full md:w-1/2">
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-4 md:mb-6 tracking-tight">
               Data engineering and AI on your own data.{" "}
-              <span className="block bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent">
                 Fixed scope, fixed quote.
               </span>
             </h1>
@@ -95,13 +95,13 @@ export default function Home() {
                 props={{ location: "home-hero" }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 md:px-6 md:py-3 bg-cyan-400 text-black font-bold rounded-lg hover:scale-105 transition-all shadow-[0_0_20px_rgba(34,211,238,0.3)] text-sm"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 md:px-6 md:py-3 bg-brand-400 text-black font-bold rounded-lg hover:scale-105 transition-all shadow-[0_0_20px_rgba(34,211,238,0.3)] text-sm"
               >
                 Book a 30-minute call <ArrowRight size={16} />
               </TrackedLink>
               <Link
                 href={FIRST_STEP ? `/work-with-us#${FIRST_STEP.slug}` : "/work-with-us"}
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 md:px-6 md:py-3 border border-white/15 text-gray-200 font-bold rounded-lg hover:border-cyan-400 hover:text-white hover:scale-105 transition-all text-sm"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 md:px-6 md:py-3 border border-white/15 text-gray-200 font-bold rounded-lg hover:border-brand-400 hover:text-white hover:scale-105 transition-all text-sm"
               >
                 {FIRST_STEP ? `Start with a ${offerPrice(FIRST_STEP)} audit` : "See the offers"}
               </Link>
@@ -145,8 +145,8 @@ export default function Home() {
       {/* 4. CORE CAPABILITIES */}
       <section className="w-full py-8 md:py-20 border-b border-white/5 bg-white/[0.01]">
         <div className="max-w-7xl mx-auto px-4 text-center mb-6 md:mb-12">
-          <h2 className="text-xl md:text-3xl font-extrabold mb-3 tracking-tight bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Core Capabilities</h2>
-          <div className="h-0.5 w-16 bg-cyan-400 mx-auto" />
+          <h2 className="text-xl md:text-3xl font-extrabold mb-3 tracking-tight bg-gradient-to-r from-brand-400 to-brand-500 bg-clip-text text-transparent">Core Capabilities</h2>
+          <div className="h-0.5 w-16 bg-brand-400 mx-auto" />
         </div>
         <CoreCapabilitiesIDE />
       </section>
@@ -154,8 +154,8 @@ export default function Home() {
       {/* 4b. FIXED-SCOPE ENGAGEMENTS */}
       <section className="w-full max-w-7xl mx-auto px-4 py-8 md:py-20 border-b border-white/5">
         <div className="text-center mb-6 md:mb-12">
-          <h2 className="text-xl md:text-3xl font-extrabold mb-3 tracking-tight bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">Fixed-scope engagements</h2>
-          <div className="h-0.5 w-16 bg-cyan-400 mx-auto" />
+          <h2 className="text-xl md:text-3xl font-extrabold mb-3 tracking-tight bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent">Fixed-scope engagements</h2>
+          <div className="h-0.5 w-16 bg-brand-400 mx-auto" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
           {OFFERS.map((offer, index) => (
@@ -163,21 +163,21 @@ export default function Home() {
               <Link
                 href={`/work-with-us#${offer.slug}`}
                 aria-label={`${offer.name}: ${offerPrice(offer)}, ${offer.duration}. ${offer.audience}`}
-                className="group flex h-full flex-col rounded-xl bg-neutral-900 border border-white/10 p-5 hover:border-cyan-400/40 transition-colors"
+                className="group flex h-full flex-col rounded-xl bg-neutral-900 border border-white/10 p-5 hover:border-brand-400/40 transition-colors"
               >
                 <h3 className="text-base md:text-lg font-bold text-white leading-snug mb-2">
                   {offer.name}
                 </h3>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
                   <span className="text-lg font-extrabold text-white">{offerPrice(offer)}</span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-300">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-brand-300">
                     <Clock size={12} /> {offer.duration}
                   </span>
                 </div>
                 <p className="text-sm text-gray-400 leading-relaxed mb-4 flex-grow">
                   {offer.audience}
                 </p>
-                <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 group-hover:gap-3 transition-all">
+                <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-brand-400 group-hover:gap-3 transition-all">
                   View offer <ArrowRight size={12} />
                 </span>
               </Link>
@@ -187,7 +187,7 @@ export default function Home() {
         <div className="flex justify-center mt-8">
           <Link
             href="/work-with-us"
-            className="inline-flex items-center gap-2 text-sm font-mono font-bold text-cyan-400 hover:gap-3 transition-all"
+            className="inline-flex items-center gap-2 text-sm font-mono font-bold text-brand-400 hover:gap-3 transition-all"
           >
             See all offers and FAQ <ArrowRight size={14} />
           </Link>
@@ -198,8 +198,8 @@ export default function Home() {
       <section className="w-full max-w-7xl mx-auto px-4 py-8 md:py-20 border-b border-white/5">
         <ProjectCarousel>
           <div className="text-center md:text-left">
-            <h2 className="text-xl md:text-3xl font-extrabold mb-3 tracking-tight bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">Featured Projects</h2>
-            <div className="h-0.5 w-16 bg-cyan-400 mx-auto md:mx-0" />
+            <h2 className="text-xl md:text-3xl font-extrabold mb-3 tracking-tight bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent">Featured Projects</h2>
+            <div className="h-0.5 w-16 bg-brand-400 mx-auto md:mx-0" />
           </div>
         </ProjectCarousel>
       </section>
@@ -207,9 +207,9 @@ export default function Home() {
       {/* 6. FINAL CTA */}
       <section className="w-full max-w-7xl mx-auto px-4 py-8 md:py-20">
         <div className="relative overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 p-6 md:p-12 text-center">
-          <div className="absolute -top-20 -right-20 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
+          <div className="absolute -top-20 -right-20 w-64 h-64 bg-brand-500/10 rounded-full blur-[80px] pointer-events-none" />
           <div className="relative z-10">
-            <h2 className="text-xl md:text-3xl font-extrabold mb-3 tracking-tight bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+            <h2 className="text-xl md:text-3xl font-extrabold mb-3 tracking-tight bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent">
               Not sure which fits?
             </h2>
             <p className="text-gray-300 text-sm md:text-base leading-relaxed max-w-xl mx-auto mb-6">
@@ -221,7 +221,7 @@ export default function Home() {
               props={{ location: "home-footer-cta" }}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm shadow-[0_0_25px_rgba(34,211,238,0.3)]"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-brand-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm shadow-[0_0_25px_rgba(34,211,238,0.3)]"
             >
               Book a 30-minute call <ArrowRight size={15} />
             </TrackedLink>

@@ -13,12 +13,12 @@ export function GET() {
           alignItems: "center",
           justifyContent: "center",
           gap: 24,
-          background: "#000000",
+          background: "#0a120e",
           color: "#ffffff",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ width: 18, height: 120, background: "#00f0ff", borderRadius: 4 }} />
+        <div style={{ width: 18, height: 120, background: "#7fd8a8", borderRadius: 4 }} />
         <div style={{ fontSize: 96, fontWeight: 800, letterSpacing: "-0.02em" }}>WillowVibe</div>
       </div>
     ),

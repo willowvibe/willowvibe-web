@@ -11,7 +11,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-neutral-950 text-white flex items-center justify-center px-4">
       <div className="max-w-lg w-full text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 mb-6 text-xs font-mono tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-400/10 border border-brand-400/30 text-brand-400 mb-6 text-xs font-mono tracking-wider">
           <Database className="w-3.5 h-3.5" />
           <span>404_NOT_FOUND</span>
         </div>

@@ -15,9 +15,9 @@ export function AnomalyDetectionVisual() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:15px_15px]"></div>
 
       {/* 📡 The Scanning Zone (Center) */}
-      <div className="absolute left-1/2 top-0 bottom-0 w-24 -translate-x-1/2 bg-cyan-500/10 border-x border-cyan-500/30 flex flex-col items-center justify-between py-2 z-10">
-         <span className="text-[9px] font-mono text-cyan-400 font-bold tracking-widest">ML_MODEL</span>
-         <ShieldAlert size={20} className="text-cyan-400/50" />
+      <div className="absolute left-1/2 top-0 bottom-0 w-24 -translate-x-1/2 bg-brand-500/10 border-x border-brand-500/30 flex flex-col items-center justify-between py-2 z-10">
+         <span className="text-[9px] font-mono text-brand-400 font-bold tracking-widest">ML_MODEL</span>
+         <ShieldAlert size={20} className="text-brand-400/50" />
       </div>
 
       {/* The Data Track */}
@@ -25,7 +25,7 @@ export function AnomalyDetectionVisual() {
 
         {/* Safe Data Node 1 */}
         <motion.div
-          className="absolute w-4 h-4 bg-cyan-400 rounded shadow-[0_0_10px_cyan]"
+          className="absolute w-4 h-4 bg-brand-400 rounded shadow-[0_0_10px_#7fd8a8]"
           animate={inView ? { left: ["-10%", "110%"] } : { left: "-10%" }}
           transition={inView ? { duration: 2.5, repeat: Infinity, ease: "linear", delay: 0 } : undefined}
         />
@@ -46,13 +46,13 @@ export function AnomalyDetectionVisual() {
 
         {/* Safe Data Node 2 */}
         <motion.div
-          className="absolute w-4 h-4 bg-cyan-400 rounded shadow-[0_0_10px_cyan]"
+          className="absolute w-4 h-4 bg-brand-400 rounded shadow-[0_0_10px_#7fd8a8]"
           animate={inView ? { left: ["-10%", "110%"] } : { left: "-10%" }}
           transition={inView ? { duration: 2.5, repeat: Infinity, ease: "linear", delay: 1.6 } : undefined}
         />
       </div>
 
-      <div className="absolute bottom-4 right-4 flex items-center gap-2 text-cyan-400">
+      <div className="absolute bottom-4 right-4 flex items-center gap-2 text-brand-400">
          <CheckCircle2 size={14} />
          <span className="text-[10px] font-mono font-bold">CHECKS PASSING</span>
       </div>

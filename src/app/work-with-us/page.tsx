@@ -28,26 +28,26 @@ type OfferStyle = {
 
 const OFFER_STYLES: Record<string, OfferStyle> = {
   "ai-pilot": {
-    border: "border-cyan-500/30",
+    border: "border-brand-500/30",
     glow: "shadow-[0_0_40px_rgba(34,211,238,0.08)]",
-    accent: "from-white/10 to-cyan-950/60",
-    titleGradient: "from-cyan-400 to-blue-400",
-    badgeColor: "border-cyan-500/40 bg-cyan-950/50 text-cyan-300",
-    textColor: "text-cyan-300",
-    linkColor: "text-cyan-300 hover:text-cyan-200",
-    bulletColor: "text-cyan-400",
-    ctaColor: "bg-cyan-400 hover:bg-cyan-300 text-black",
+    accent: "from-white/10 to-brand-950/60",
+    titleGradient: "from-brand-400 to-brand-400",
+    badgeColor: "border-brand-500/40 bg-brand-950/50 text-brand-300",
+    textColor: "text-brand-300",
+    linkColor: "text-brand-300 hover:text-brand-200",
+    bulletColor: "text-brand-400",
+    ctaColor: "bg-brand-400 hover:bg-brand-300 text-black",
   },
   "pipeline-audit": {
-    border: "border-purple-500/30",
+    border: "border-accent-500/30",
     glow: "shadow-[0_0_40px_rgba(168,85,247,0.08)]",
-    accent: "from-white/10 to-purple-950/60",
-    titleGradient: "from-purple-400 to-pink-400",
-    badgeColor: "border-purple-500/40 bg-purple-950/50 text-purple-300",
-    textColor: "text-purple-300",
-    linkColor: "text-purple-300 hover:text-purple-200",
-    bulletColor: "text-purple-400",
-    ctaColor: "bg-purple-400 hover:bg-purple-300 text-black",
+    accent: "from-white/10 to-accent-950/60",
+    titleGradient: "from-accent-400 to-pink-400",
+    badgeColor: "border-accent-500/40 bg-accent-950/50 text-accent-300",
+    textColor: "text-accent-300",
+    linkColor: "text-accent-300 hover:text-accent-200",
+    bulletColor: "text-accent-400",
+    ctaColor: "bg-accent-400 hover:bg-accent-300 text-black",
   },
   "data-stack": {
     border: "border-amber-500/30",
@@ -61,15 +61,15 @@ const OFFER_STYLES: Record<string, OfferStyle> = {
     ctaColor: "bg-amber-400 hover:bg-amber-300 text-black",
   },
   "plm-readiness": {
-    border: "border-teal-500/30",
+    border: "border-brand-500/30",
     glow: "shadow-[0_0_40px_rgba(20,184,166,0.08)]",
-    accent: "from-white/10 to-teal-950/60",
-    titleGradient: "from-teal-400 to-emerald-400",
-    badgeColor: "border-teal-500/40 bg-teal-950/50 text-teal-300",
-    textColor: "text-teal-300",
-    linkColor: "text-teal-300 hover:text-teal-200",
-    bulletColor: "text-teal-400",
-    ctaColor: "bg-teal-400 hover:bg-teal-300 text-black",
+    accent: "from-white/10 to-brand-950/60",
+    titleGradient: "from-brand-400 to-emerald-400",
+    badgeColor: "border-brand-500/40 bg-brand-950/50 text-brand-300",
+    textColor: "text-brand-300",
+    linkColor: "text-brand-300 hover:text-brand-200",
+    bulletColor: "text-brand-400",
+    ctaColor: "bg-brand-400 hover:bg-brand-300 text-black",
   },
 };
 
@@ -183,9 +183,9 @@ export default function WorkWithUsPage() {
 
         {/* Hero */}
         <div className="text-center mb-10 md:mb-16 relative">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-cyan-400/10 rounded-full blur-[80px] -z-10 pointer-events-none animate-pulse" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-400/10 rounded-full blur-[80px] -z-10 pointer-events-none animate-pulse" />
           <h1
-            className="anim-fade-up text-3xl md:text-6xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
+            className="anim-fade-up text-3xl md:text-6xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent"
           >
             Fixed-scope engagements, fixed prices
           </h1>
@@ -199,7 +199,7 @@ export default function WorkWithUsPage() {
           <div
             className="anim-fade-up anim-delay-2 mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-400 text-xs font-mono"
           >
-            <Globe size={12} className="text-cyan-400" />
+            <Globe size={12} className="text-brand-400" />
             Remote, working across US, UK, EU and Australian hours.
           </div>
         </div>
@@ -225,7 +225,7 @@ export default function WorkWithUsPage() {
             props={{ location: "work-with-us" }}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm shadow-[0_0_25px_rgba(34,211,238,0.3)]"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-brand-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm shadow-[0_0_25px_rgba(34,211,238,0.3)]"
           >
             Book a 30-minute call <ArrowRight size={15} />
           </TrackedLink>
@@ -234,13 +234,13 @@ export default function WorkWithUsPage() {
         {/* Need something else */}
         <Reveal as="section" className="mt-16 md:mt-24">
           <div className="relative overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 p-6 md:p-10">
-            <div className="absolute -top-20 -right-20 w-64 h-64 bg-purple-500/10 rounded-full blur-[80px] pointer-events-none" />
+            <div className="absolute -top-20 -right-20 w-64 h-64 bg-accent-500/10 rounded-full blur-[80px] pointer-events-none" />
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center gap-8">
               <div className="lg:w-1/2">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-400 mb-4 text-xs font-mono">
                   <Wrench size={12} /> Flexible engagement
                 </div>
-                <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight mb-3 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight mb-3 bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent">
                   Need something else?
                 </h2>
                 <p className="text-gray-300 text-sm md:text-base leading-relaxed max-w-xl">
@@ -250,16 +250,16 @@ export default function WorkWithUsPage() {
               </div>
 
               <div className="lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-xl bg-black/40 border border-cyan-500/30 p-5">
+                <div className="rounded-xl bg-black/40 border border-brand-500/30 p-5">
                   <div className="text-2xl font-extrabold text-white">$70<span className="text-sm text-gray-400 font-normal">/hr</span></div>
-                  <div className="text-sm font-semibold text-cyan-300 mt-1">Hourly work</div>
+                  <div className="text-sm font-semibold text-brand-300 mt-1">Hourly work</div>
                   <p className="text-xs text-gray-400 leading-relaxed mt-2">
                     Fixes and small builds: web apps, dashboards and integrations.
                   </p>
                 </div>
-                <div className="rounded-xl bg-black/40 border border-purple-500/30 p-5">
+                <div className="rounded-xl bg-black/40 border border-accent-500/30 p-5">
                   <div className="text-2xl font-extrabold text-white">$1,300<span className="text-sm text-gray-400 font-normal">/month</span></div>
-                  <div className="text-sm font-semibold text-purple-300 mt-1">Part-time retainer</div>
+                  <div className="text-sm font-semibold text-accent-300 mt-1">Part-time retainer</div>
                   <p className="text-xs text-gray-400 leading-relaxed mt-2">
                     20 h/month for steady improvements, maintenance and support.
                   </p>
@@ -274,7 +274,7 @@ export default function WorkWithUsPage() {
                 props={{ location: "work-with-us" }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-cyan-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm shadow-[0_0_25px_rgba(34,211,238,0.3)]"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-brand-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm shadow-[0_0_25px_rgba(34,211,238,0.3)]"
               >
                 Talk about your project <ArrowRight size={15} />
               </TrackedLink>
@@ -298,9 +298,9 @@ export default function WorkWithUsPage() {
               <Reveal
                 key={step.title}
                 delay={index * 80}
-                className="relative rounded-xl bg-neutral-900 border border-white/10 p-5 hover:border-cyan-400/40 transition-colors"
+                className="relative rounded-xl bg-neutral-900 border border-white/10 p-5 hover:border-brand-400/40 transition-colors"
               >
-                <div className="w-8 h-8 rounded-full bg-cyan-400/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300 text-xs font-mono font-bold mb-3">
+                <div className="w-8 h-8 rounded-full bg-brand-400/10 border border-brand-400/40 flex items-center justify-center text-brand-300 text-xs font-mono font-bold mb-3">
                   {String(index + 1).padStart(2, "0")}
                 </div>
                 <h3 className="text-sm md:text-base font-bold text-white leading-snug mb-1.5">
@@ -329,14 +329,14 @@ export default function WorkWithUsPage() {
             {FAQ.map((item) => (
               <details
                 key={item.question}
-                className="group rounded-xl bg-neutral-900 border border-white/10 open:border-cyan-400/40 transition-colors"
+                className="group rounded-xl bg-neutral-900 border border-white/10 open:border-brand-400/40 transition-colors"
               >
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-sm md:text-base font-semibold text-white [&::-webkit-details-marker]:hidden">
                   <span>{item.question}</span>
                   <ChevronDown
                     size={18}
                     aria-hidden="true"
-                    className="flex-shrink-0 text-cyan-300 transition-transform duration-300 group-open:rotate-180"
+                    className="flex-shrink-0 text-brand-300 transition-transform duration-300 group-open:rotate-180"
                   />
                 </summary>
                 <p className="px-5 pb-5 text-sm text-gray-300 leading-relaxed">

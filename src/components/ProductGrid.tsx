@@ -38,12 +38,12 @@ const PRODUCTS: Product[] = [
     badge: "Free and Open Source",
     status: "Live",
     statusColor: "bg-emerald-500",
-    accent: "from-white/10 to-cyan-950/60",
-    border: "border-cyan-500/30",
+    accent: "from-white/10 to-brand-950/60",
+    border: "border-brand-500/30",
     glow: "shadow-[0_0_40px_rgba(34,211,238,0.08)]",
-    titleGradient: "from-cyan-400 to-blue-400",
-    tagColor: "bg-cyan-950/50 border-cyan-500/40 text-cyan-300",
-    ctaColor: "bg-cyan-400 hover:bg-cyan-300 text-black",
+    titleGradient: "from-brand-400 to-brand-400",
+    tagColor: "bg-brand-950/50 border-brand-500/40 text-brand-300",
+    ctaColor: "bg-brand-400 hover:bg-brand-300 text-black",
     cta: { label: "Get Started", href: "https://github.com/willowvibe/ObservaKit", github: true },
     highlights: [
       "Commercial platforms typically charge five figures annually",
@@ -64,12 +64,12 @@ const PRODUCTS: Product[] = [
     badge: "Free and Open Source",
     status: "Live",
     statusColor: "bg-emerald-500",
-    accent: "from-white/10 to-purple-950/60",
-    border: "border-purple-500/30",
+    accent: "from-white/10 to-accent-950/60",
+    border: "border-accent-500/30",
     glow: "shadow-[0_0_40px_rgba(168,85,247,0.08)]",
-    titleGradient: "from-purple-400 to-pink-400",
-    tagColor: "bg-purple-950/50 border-purple-500/40 text-purple-300",
-    ctaColor: "bg-purple-400 hover:bg-purple-300 text-black",
+    titleGradient: "from-accent-400 to-pink-400",
+    tagColor: "bg-accent-950/50 border-accent-500/40 text-accent-300",
+    ctaColor: "bg-accent-400 hover:bg-accent-300 text-black",
     cta: { label: "Get Started", href: "https://github.com/willowvibe/pipelineprobe", github: true },
     highlights: [
       "Zero agents so nothing is installed on your stack",
@@ -93,7 +93,7 @@ const PRODUCTS: Product[] = [
     accent: "from-white/10 to-sky-950/60",
     border: "border-sky-500/30",
     glow: "shadow-[0_0_40px_rgba(14,165,233,0.08)]",
-    titleGradient: "from-sky-400 to-blue-400",
+    titleGradient: "from-sky-400 to-brand-400",
     tagColor: "bg-sky-950/50 border-sky-500/40 text-sky-300",
     ctaColor: "bg-sky-400 hover:bg-sky-300 text-black",
     cta: { label: "Try the Live Demo", href: "https://rag-docs-chatbot-three.vercel.app" },
@@ -141,12 +141,12 @@ const PRODUCTS: Product[] = [
     badge: "Free and Open Source",
     status: "Live",
     statusColor: "bg-emerald-500",
-    accent: "from-white/10 to-teal-950/60",
-    border: "border-teal-500/30",
+    accent: "from-white/10 to-brand-950/60",
+    border: "border-brand-500/30",
     glow: "shadow-[0_0_40px_rgba(20,184,166,0.08)]",
-    titleGradient: "from-teal-400 to-emerald-400",
-    tagColor: "bg-teal-950/50 border-teal-500/40 text-teal-300",
-    ctaColor: "bg-teal-400 hover:bg-teal-300 text-black",
+    titleGradient: "from-brand-400 to-emerald-400",
+    tagColor: "bg-brand-950/50 border-brand-500/40 text-brand-300",
+    ctaColor: "bg-brand-400 hover:bg-brand-300 text-black",
     cta: { label: "Get Started", href: "https://github.com/willowvibe/plm-bom-pipeline", github: true },
     highlights: [
       "Recursive BOM explosion with cost and weight rollups",
@@ -170,7 +170,7 @@ const PRODUCTS: Product[] = [
     accent: "from-emerald-950/40 to-black",
     border: "border-emerald-500/30",
     glow: "shadow-[0_0_40px_rgba(16,185,129,0.08)]",
-    titleGradient: "from-emerald-400 to-cyan-400",
+    titleGradient: "from-emerald-400 to-brand-400",
     tagColor: "bg-emerald-950/50 border-emerald-500/40 text-emerald-300",
     ctaColor: "bg-emerald-400 hover:bg-emerald-300 text-black",
     cta: null,
@@ -194,12 +194,12 @@ const PRODUCTS: Product[] = [
     badge: "App we built",
     status: "Live",
     statusColor: "bg-emerald-500",
-    accent: "from-violet-950/40 to-black",
-    border: "border-violet-500/30",
+    accent: "from-accent-950/40 to-black",
+    border: "border-accent-500/30",
     glow: "shadow-[0_0_40px_rgba(139,92,246,0.08)]",
-    titleGradient: "from-violet-400 to-amber-400",
-    tagColor: "bg-violet-950/50 border-violet-500/40 text-violet-300",
-    ctaColor: "bg-violet-400 hover:bg-violet-300 text-black",
+    titleGradient: "from-accent-400 to-amber-400",
+    tagColor: "bg-accent-950/50 border-accent-500/40 text-accent-300",
+    ctaColor: "bg-accent-400 hover:bg-accent-300 text-black",
     cta: { label: "Visit Site", href: "https://www.cosmicsaju.com" },
     highlights: [
       "Free Saju (Four Pillars) birth chart snapshot",
@@ -252,7 +252,7 @@ function ProductCard({
         type="button"
         onClick={() => onSelect(product)}
         aria-label={`Open details for ${product.name}`}
-        className={`group relative flex flex-col w-full h-full text-left rounded-2xl bg-neutral-900 border ${product.border} ${product.glow} transition-all duration-500 overflow-hidden hover:-translate-y-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400`}
+        className={`group relative flex flex-col w-full h-full text-left rounded-2xl bg-neutral-900 border ${product.border} ${product.glow} transition-all duration-500 overflow-hidden hover:-translate-y-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400`}
       >
         {/* Status badge */}
         <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 px-2 py-1 rounded-full bg-black/60 border border-white/10 text-[10px] font-mono text-gray-300">
@@ -279,7 +279,7 @@ function ProductCard({
 
         {/* Content */}
         <div className="flex flex-col flex-grow p-5 gap-3">
-          <span className={`text-[10px] font-mono tracking-widest ${product.tagColor.split(" ").find(c => c.startsWith("text-")) ?? "text-cyan-300"}`}>
+          <span className={`text-[10px] font-mono tracking-widest ${product.tagColor.split(" ").find(c => c.startsWith("text-")) ?? "text-brand-300"}`}>
             {product.category}
           </span>
           <h3 className={`text-lg font-extrabold tracking-tight bg-gradient-to-r ${product.titleGradient} bg-clip-text text-transparent leading-tight`}>
@@ -299,7 +299,7 @@ function ProductCard({
         </div>
 
         {/* Bottom glow line */}
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-400/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       </button>
     </Reveal>
   );

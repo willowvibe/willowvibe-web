@@ -102,7 +102,7 @@ export function ServicePage({ service }: { service: Service }) {
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex flex-wrap items-center gap-2 text-xs font-mono text-gray-400">
             <li>
-              <Link href="/" className="hover:text-cyan-300 transition-colors">
+              <Link href="/" className="hover:text-brand-300 transition-colors">
                 Home
               </Link>
             </li>
@@ -110,7 +110,7 @@ export function ServicePage({ service }: { service: Service }) {
               ›
             </li>
             <li>
-              <Link href="/services" className="hover:text-cyan-300 transition-colors">
+              <Link href="/services" className="hover:text-brand-300 transition-colors">
                 Services
               </Link>
             </li>
@@ -124,8 +124,8 @@ export function ServicePage({ service }: { service: Service }) {
         </nav>
 
         <header className="relative">
-          <div className="absolute -top-16 -left-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
-          <h1 className="relative text-3xl md:text-5xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+          <div className="absolute -top-16 -left-16 w-64 h-64 bg-brand-500/10 rounded-full blur-[80px] pointer-events-none" />
+          <h1 className="relative text-3xl md:text-5xl font-extrabold tracking-tight leading-tight bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent">
             {service.h1}
           </h1>
           <p className="relative mt-4 text-gray-300 text-base md:text-lg leading-relaxed">
@@ -156,7 +156,7 @@ export function ServicePage({ service }: { service: Service }) {
               >
                 <span
                   aria-hidden="true"
-                  className="flex-shrink-0 w-8 h-8 rounded-full bg-cyan-400/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300 text-xs font-mono font-bold"
+                  className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-400/10 border border-brand-400/40 flex items-center justify-center text-brand-300 text-xs font-mono font-bold"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -178,7 +178,7 @@ export function ServicePage({ service }: { service: Service }) {
                 key={item}
                 className="flex items-start gap-2.5 rounded-xl bg-white/[0.02] border border-white/10 p-4 text-sm text-gray-300 leading-relaxed"
               >
-                <span aria-hidden="true" className="text-cyan-400 mt-0.5">
+                <span aria-hidden="true" className="text-brand-400 mt-0.5">
                   ▸
                 </span>
                 <span>{item}</span>
@@ -198,7 +198,7 @@ export function ServicePage({ service }: { service: Service }) {
                 href={proof.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex flex-col rounded-xl bg-neutral-900 border border-white/10 p-5 hover:border-cyan-400/40 transition-colors"
+                className="group relative flex flex-col rounded-xl bg-neutral-900 border border-white/10 p-5 hover:border-brand-400/40 transition-colors"
               >
                 <h3 className="text-base md:text-lg font-bold text-white leading-snug mb-2">
                   {proof.title}
@@ -206,7 +206,7 @@ export function ServicePage({ service }: { service: Service }) {
                 <p className="text-sm text-gray-400 leading-relaxed mb-4 flex-grow">
                   {proof.fact}
                 </p>
-                <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 group-hover:gap-3 transition-all">
+                <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-brand-400 group-hover:gap-3 transition-all">
                   {proofLinkLabel(proof)}
                   <ExternalLink size={12} aria-hidden="true" />
                   <span className="sr-only">(opens in a new tab)</span>
@@ -226,7 +226,7 @@ export function ServicePage({ service }: { service: Service }) {
                 <Link
                   key={offer.slug}
                   href="/work-with-us"
-                  className="group flex flex-col rounded-xl bg-neutral-900 border border-cyan-500/30 p-5 hover:border-cyan-400/60 transition-colors"
+                  className="group flex flex-col rounded-xl bg-neutral-900 border border-brand-500/30 p-5 hover:border-brand-400/60 transition-colors"
                 >
                   <h3 className="text-base md:text-lg font-bold text-white leading-snug mb-2">
                     {offer.name}
@@ -235,14 +235,14 @@ export function ServicePage({ service }: { service: Service }) {
                     <span className="text-lg font-extrabold text-white">
                       {offerPrice(offer)}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-300">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono text-brand-300">
                       <Clock size={12} aria-hidden="true" /> {offer.duration}
                     </span>
                   </div>
                   <p className="text-sm text-gray-400 leading-relaxed mb-4 flex-grow">
                     {offer.audience}
                   </p>
-                  <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 group-hover:gap-3 transition-all">
+                  <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-brand-400 group-hover:gap-3 transition-all">
                     See the offer <ArrowRight size={12} aria-hidden="true" />
                   </span>
                 </Link>
@@ -251,7 +251,7 @@ export function ServicePage({ service }: { service: Service }) {
                 <Link
                   key={option.name}
                   href="/work-with-us"
-                  className="group flex flex-col rounded-xl bg-neutral-900 border border-purple-500/30 p-5 hover:border-purple-400/60 transition-colors"
+                  className="group flex flex-col rounded-xl bg-neutral-900 border border-accent-500/30 p-5 hover:border-accent-400/60 transition-colors"
                 >
                   <h3 className="text-base md:text-lg font-bold text-white leading-snug mb-2">
                     {option.name}
@@ -261,7 +261,7 @@ export function ServicePage({ service }: { service: Service }) {
                       {option.price}
                     </span>
                     {option.duration && (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-mono text-purple-300">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-mono text-accent-300">
                         <Clock size={12} aria-hidden="true" /> {option.duration}
                       </span>
                     )}
@@ -269,7 +269,7 @@ export function ServicePage({ service }: { service: Service }) {
                   <p className="text-sm text-gray-400 leading-relaxed mb-4 flex-grow">
                     {option.description}
                   </p>
-                  <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-purple-300 group-hover:gap-3 transition-all">
+                  <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-accent-300 group-hover:gap-3 transition-all">
                     See the options <ArrowRight size={12} aria-hidden="true" />
                   </span>
                 </Link>
@@ -286,7 +286,7 @@ export function ServicePage({ service }: { service: Service }) {
             {service.tools.map((tool) => (
               <li
                 key={tool}
-                className="text-xs font-mono px-3 py-1.5 rounded-full border border-cyan-900/50 bg-cyan-950/30 text-cyan-300"
+                className="text-xs font-mono px-3 py-1.5 rounded-full border border-brand-900/50 bg-brand-950/30 text-brand-300"
               >
                 {tool}
               </li>
@@ -302,14 +302,14 @@ export function ServicePage({ service }: { service: Service }) {
             {service.faq.map((item) => (
               <details
                 key={item.question}
-                className="group rounded-xl bg-neutral-900 border border-white/10 open:border-cyan-400/40 transition-colors"
+                className="group rounded-xl bg-neutral-900 border border-white/10 open:border-brand-400/40 transition-colors"
               >
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-5 py-4 text-sm md:text-base font-semibold text-white [&::-webkit-details-marker]:hidden">
                   <span>{item.question}</span>
                   <ChevronDown
                     size={18}
                     aria-hidden="true"
-                    className="flex-shrink-0 text-cyan-300 transition-transform duration-300 group-open:rotate-180"
+                    className="flex-shrink-0 text-brand-300 transition-transform duration-300 group-open:rotate-180"
                   />
                 </summary>
                 <p className="px-5 pb-5 text-sm text-gray-300 leading-relaxed">
@@ -322,7 +322,7 @@ export function ServicePage({ service }: { service: Service }) {
 
         <section className="mt-12 md:mt-16">
           <div className="relative overflow-hidden rounded-2xl bg-neutral-900 border border-white/10 p-6 md:p-10 text-center">
-            <div className="absolute -top-20 -right-20 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
+            <div className="absolute -top-20 -right-20 w-64 h-64 bg-brand-500/10 rounded-full blur-[80px] pointer-events-none" />
             <div className="relative z-10">
               <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3">
                 Book a 30-minute call
@@ -338,13 +338,13 @@ export function ServicePage({ service }: { service: Service }) {
                   props={{ location: `service-${service.slug}` }}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-cyan-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm shadow-[0_0_25px_rgba(34,211,238,0.3)]"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-brand-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm shadow-[0_0_25px_rgba(127, 216, 168,0.3)]"
                 >
                   Book a 30-minute call <ArrowRight size={15} aria-hidden="true" />
                 </TrackedLink>
                 <Link
                   href="/work-with-us"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 border border-white/15 text-gray-200 font-bold rounded-xl hover:border-cyan-400 hover:text-white hover:scale-105 transition-all text-sm"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 border border-white/15 text-gray-200 font-bold rounded-xl hover:border-brand-400 hover:text-white hover:scale-105 transition-all text-sm"
                 >
                   See all offers <ArrowRight size={15} aria-hidden="true" />
                 </Link>

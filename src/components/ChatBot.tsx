@@ -114,7 +114,7 @@ function renderMessageText(text: string): ReactNode[] {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300"
+        className="text-brand-400 underline underline-offset-2 hover:text-brand-300"
       >
         {candidate}
       </a>
@@ -278,7 +278,7 @@ export function ChatBot() {
           >
             <div className="flex items-center justify-between px-4 py-3 bg-neutral-800 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                <div className="w-2 h-2 rounded-full bg-brand-400 animate-pulse" />
                 <span className="text-sm font-semibold text-white">WillowVibe AI</span>
               </div>
               <button
@@ -304,7 +304,7 @@ export function ChatBot() {
                   <div
                     className={`max-w-[85%] rounded-xl px-3 py-2 text-sm leading-relaxed ${
                       msg.from === "user"
-                        ? "bg-cyan-400 text-black font-medium"
+                        ? "bg-brand-400 text-black font-medium"
                         : "bg-neutral-800 text-gray-200 border border-white/5"
                     }`}
                   >
@@ -313,7 +313,7 @@ export function ChatBot() {
                       <Link
                         href={msg.link.href}
                         onClick={() => setOpen(false)}
-                        className="inline-flex items-center gap-1 mt-1.5 text-cyan-400 text-xs font-mono hover:underline"
+                        className="inline-flex items-center gap-1 mt-1.5 text-brand-400 text-xs font-mono hover:underline"
                       >
                         {msg.link.label} <ArrowRight className="w-3 h-3" />
                       </Link>
@@ -334,7 +334,7 @@ export function ChatBot() {
                           : send(chip.text)
                       }
                       aria-label={chip.label}
-                      className="min-h-8 px-2.5 py-1 rounded-full border border-white/10 bg-neutral-800 text-xs text-gray-300 hover:text-white hover:border-cyan-400/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
+                      className="min-h-8 px-2.5 py-1 rounded-full border border-white/10 bg-neutral-800 text-xs text-gray-300 hover:text-white hover:border-brand-400/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60"
                     >
                       {chip.label}
                     </button>
@@ -346,9 +346,9 @@ export function ChatBot() {
                 <div className="flex justify-start">
                   <div className="bg-neutral-800 border border-white/5 rounded-xl px-4 py-3">
                     <div className="flex gap-1.5 items-center">
-                      <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style={{ animationDelay: "0ms" }} />
-                      <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style={{ animationDelay: "150ms" }} />
-                      <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" style={{ animationDelay: "300ms" }} />
+                      <div className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-bounce" style={{ animationDelay: "0ms" }} />
+                      <div className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-bounce" style={{ animationDelay: "150ms" }} />
+                      <div className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-bounce" style={{ animationDelay: "300ms" }} />
                     </div>
                   </div>
                 </div>
@@ -366,13 +366,13 @@ export function ChatBot() {
                   aria-label="Type your message"
                   disabled={loading}
                   maxLength={1000}
-                  className="flex-1 bg-neutral-800 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-gray-600 outline-none focus:border-cyan-400/50 transition-colors disabled:opacity-50"
+                  className="flex-1 bg-neutral-800 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-gray-600 outline-none focus:border-brand-400/50 transition-colors disabled:opacity-50"
                 />
                 <button
                   onClick={() => send()}
                   disabled={loading || quotaBlocked}
                   aria-label="Send message"
-                  className="w-9 h-9 rounded-lg bg-cyan-400 text-black flex items-center justify-center hover:bg-cyan-300 transition-colors flex-shrink-0 disabled:opacity-50"
+                  className="w-9 h-9 rounded-lg bg-brand-400 text-black flex items-center justify-center hover:bg-brand-300 transition-colors flex-shrink-0 disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                 </button>
@@ -397,7 +397,7 @@ export function ChatBot() {
 
       <button
         onClick={() => { setUnread(0); setOpen((p) => !p); }}
-        className="fixed bottom-5 right-4 md:right-6 z-50 w-[52px] h-[52px] rounded-full bg-cyan-400 text-black shadow-[0_0_20px_rgba(34,211,238,0.4)] flex items-center justify-center hover:scale-110 transition-all"
+        className="fixed bottom-5 right-4 md:right-6 z-50 w-[52px] h-[52px] rounded-full bg-brand-400 text-black shadow-[0_0_20px_rgba(127, 216, 168,0.4)] flex items-center justify-center hover:scale-110 transition-all"
         aria-label="Open chat"
       >
         {open ? <X className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}
