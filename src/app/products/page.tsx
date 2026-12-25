@@ -10,7 +10,7 @@ export default function ProductsPage() {
 
         {/* Header */}
         <div className="text-center mb-10 md:mb-16 relative">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-cyan-400/5 rounded-full blur-[80px] -z-10 pointer-events-none animate-pulse" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-400/5 rounded-full blur-[80px] -z-10 pointer-events-none animate-pulse" />
           <h1 className="anim-fade-up text-4xl md:text-5xl font-extrabold tracking-tight">
             Our Products
           </h1>
@@ -42,7 +42,7 @@ export default function ProductsPage() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-cyan-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm md:text-base shadow-[0_0_25px_rgba(34,211,238,0.3)]"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-brand-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm md:text-base shadow-[0_0_25px_rgba(34,211,238,0.3)]"
           >
             Tell Us Your Idea <ArrowRight size={16} />
           </Link>

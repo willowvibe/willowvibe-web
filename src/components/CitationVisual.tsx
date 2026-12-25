@@ -16,12 +16,12 @@ export function CitationVisual() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:15px_15px]" />
 
       <div className="relative z-10 flex items-start gap-2">
-        <span className="text-[9px] font-mono font-bold text-cyan-400 tracking-widest mt-1">
+        <span className="text-[9px] font-mono font-bold text-brand-400 tracking-widest mt-1">
           ANSWER
         </span>
         <p className="text-xs text-gray-200 leading-snug">
           Disable an authenticator after 100 consecutive failed attempts
-          <span className="ml-1.5 inline-flex items-center rounded border border-cyan-500/50 bg-cyan-950/40 px-1.5 py-0.5 text-[10px] font-mono font-bold text-cyan-300">
+          <span className="ml-1.5 inline-flex items-center rounded border border-brand-500/50 bg-brand-950/40 px-1.5 py-0.5 text-[10px] font-mono font-bold text-brand-300">
             [1]
           </span>
         </p>
@@ -29,7 +29,7 @@ export function CitationVisual() {
 
       <div className="relative z-10 rounded-lg border border-neutral-700 bg-neutral-800/80 p-3">
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-[9px] font-mono font-bold text-cyan-400 tracking-widest">
+          <span className="text-[9px] font-mono font-bold text-brand-400 tracking-widest">
             SP 800-63B · p. 41
           </span>
           <span className="text-[9px] font-mono text-gray-500">SOURCE [1]</span>

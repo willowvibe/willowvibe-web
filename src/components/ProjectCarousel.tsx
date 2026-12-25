@@ -115,7 +115,7 @@ export function ProjectCarousel({ children }: ProjectCarouselProps) {
               type="button"
               onClick={goPrev}
               aria-label="Previous project"
-              className="w-10 h-10 rounded-full border border-neutral-600 bg-neutral-900 text-cyan-400 flex items-center justify-center hover:border-cyan-400 hover:scale-105 transition-all"
+              className="w-10 h-10 rounded-full border border-neutral-600 bg-neutral-900 text-brand-400 flex items-center justify-center hover:border-brand-400 hover:scale-105 transition-all"
             >
               <ChevronLeft size={18} />
             </button>
@@ -123,7 +123,7 @@ export function ProjectCarousel({ children }: ProjectCarouselProps) {
               type="button"
               onClick={goNext}
               aria-label="Next project"
-              className="w-10 h-10 rounded-full border border-neutral-600 bg-neutral-900 text-cyan-400 flex items-center justify-center hover:border-cyan-400 hover:scale-105 transition-all"
+              className="w-10 h-10 rounded-full border border-neutral-600 bg-neutral-900 text-brand-400 flex items-center justify-center hover:border-brand-400 hover:scale-105 transition-all"
             >
               <ChevronRight size={18} />
             </button>
@@ -157,7 +157,7 @@ export function ProjectCarousel({ children }: ProjectCarouselProps) {
               aria-current={activeIndex === index}
             >
               <span
-                className={`h-2 transition-all duration-300 rounded-full ${activeIndex === index ? "w-8 bg-cyan-400" : "w-2 bg-white/30"}`}
+                className={`h-2 transition-all duration-300 rounded-full ${activeIndex === index ? "w-8 bg-brand-400" : "w-2 bg-white/30"}`}
               />
             </button>
           ))}
@@ -174,12 +174,12 @@ function ProjectCard({ title, tags, stat, desc, visual, link }: Project) {
     : {};
 
   return (
-    <div className="group relative p-4 md:p-6 h-full flex flex-col bg-neutral-800 border border-neutral-600 rounded-xl hover:border-cyan-400 transition-all duration-500">
+    <div className="group relative p-4 md:p-6 h-full flex flex-col bg-neutral-800 border border-neutral-600 rounded-xl hover:border-brand-400 transition-all duration-500">
       <h3 className="text-lg md:text-2xl font-bold mb-2 md:mb-3 text-white">
         <Link
           href={link}
           {...linkProps}
-          className="hover:text-cyan-400 transition-colors"
+          className="hover:text-brand-400 transition-colors"
         >
           {title}
         </Link>
@@ -192,13 +192,13 @@ function ProjectCard({ title, tags, stat, desc, visual, link }: Project) {
         {visual === "citation" && <CitationVisual />}
       </div>
       <div className="pt-4 border-t border-neutral-600 flex flex-wrap gap-2 items-center justify-between">
-        <div className="flex flex-wrap gap-2">{tags.map((tag) => (<span key={tag} className="text-xs font-mono px-2 py-1 rounded bg-black/60 border border-neutral-500 text-cyan-400">{tag}</span>))}</div>
-        <div className="font-mono text-xs text-cyan-300 font-bold bg-black/40 px-3 py-1 rounded border border-neutral-600">STATUS: {stat}</div>
+        <div className="flex flex-wrap gap-2">{tags.map((tag) => (<span key={tag} className="text-xs font-mono px-2 py-1 rounded bg-black/60 border border-neutral-500 text-brand-400">{tag}</span>))}</div>
+        <div className="font-mono text-xs text-brand-300 font-bold bg-black/40 px-3 py-1 rounded border border-neutral-600">STATUS: {stat}</div>
       </div>
       <Link
         href={link}
         {...linkProps}
-        className="mt-4 inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 hover:gap-3 transition-all"
+        className="mt-4 inline-flex items-center gap-2 text-xs font-mono font-bold text-brand-400 hover:gap-3 transition-all"
       >
         {isExternal ? "View project" : "Learn more"} <ArrowRight size={12} />
         <span className="sr-only"> {title}</span>

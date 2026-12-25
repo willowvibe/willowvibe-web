@@ -71,10 +71,10 @@ export const CAPABILITIES: Capability[] = [
     description:
       "Document Q&A with citations, AI integrated into your systems, and retrieval evals you can rerun.",
     tags: ["RAG", "pgvector", "Evals"],
-    accent: "border-cyan-500/60",
+    accent: "border-brand-500/60",
     glow: "group-hover:shadow-[0_0_25px_rgba(34,211,238,0.25)]",
-    tagColor: "border-cyan-900/50 bg-cyan-950/30 text-cyan-300",
-    iconBg: "bg-cyan-950/30",
+    tagColor: "border-brand-900/50 bg-brand-950/30 text-brand-300",
+    iconBg: "bg-brand-950/30",
   },
   {
     id: "ai-integration",
@@ -99,10 +99,10 @@ export const CAPABILITIES: Capability[] = [
     description:
       "Airflow and dbt builds, pipeline health audits, and data quality and observability.",
     tags: ["Airflow", "dbt", "Postgres", "BigQuery", "Snowflake"],
-    accent: "border-blue-500/60",
+    accent: "border-brand-500/60",
     glow: "group-hover:shadow-[0_0_25px_rgba(59,130,246,0.25)]",
-    tagColor: "border-blue-900/50 bg-blue-950/30 text-blue-300",
-    iconBg: "bg-blue-950/30",
+    tagColor: "border-brand-900/50 bg-brand-950/30 text-brand-300",
+    iconBg: "bg-brand-950/30",
   },
   {
     id: "plm",
@@ -113,10 +113,10 @@ export const CAPABILITIES: Capability[] = [
     description:
       "Windchill and Teamcenter migration readiness, plus BOM and change-record data quality.",
     tags: ["Windchill", "Teamcenter", "BOM"],
-    accent: "border-purple-500/60",
+    accent: "border-accent-500/60",
     glow: "group-hover:shadow-[0_0_25px_rgba(168,85,247,0.25)]",
-    tagColor: "border-purple-900/50 bg-purple-950/30 text-purple-300",
-    iconBg: "bg-purple-950/30",
+    tagColor: "border-accent-900/50 bg-accent-950/30 text-accent-300",
+    iconBg: "bg-accent-950/30",
   },
   {
     id: "apps",
@@ -127,9 +127,9 @@ export const CAPABILITIES: Capability[] = [
     description:
       "Dashboards, internal tools and integrations alongside the data work.",
     tags: ["Next.js", "Python"],
-    accent: "border-teal-500/60",
+    accent: "border-brand-500/60",
     glow: "group-hover:shadow-[0_0_25px_rgba(20,184,166,0.25)]",
-    tagColor: "border-teal-900/50 bg-teal-950/30 text-teal-300",
-    iconBg: "bg-teal-950/30",
+    tagColor: "border-brand-900/50 bg-brand-950/30 text-brand-300",
+    iconBg: "bg-brand-950/30",
   },
 ];

@@ -8,8 +8,8 @@ export default function InsightsPage() {
     <div className="flex flex-col items-center min-h-screen bg-black text-white overflow-x-hidden">
       <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
         <header className="relative max-w-3xl">
-          <div className="absolute -top-16 -left-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
-          <h1 className="relative text-3xl md:text-5xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+          <div className="absolute -top-16 -left-16 w-64 h-64 bg-brand-500/10 rounded-full blur-[80px] pointer-events-none" />
+          <h1 className="relative text-3xl md:text-5xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent">
             Insights
           </h1>
           <p className="relative text-gray-300 text-sm md:text-lg leading-relaxed">
@@ -22,7 +22,7 @@ export default function InsightsPage() {
           {ARTICLES.map((article) => (
             <article
               key={article.slug}
-              className="group flex flex-col rounded-2xl bg-neutral-900 border border-white/10 p-6 hover:border-cyan-400/40 transition-colors"
+              className="group flex flex-col rounded-2xl bg-neutral-900 border border-white/10 p-6 hover:border-brand-400/40 transition-colors"
             >
               <h2 className="text-xl md:text-2xl font-extrabold tracking-tight text-white leading-tight mb-2">
                 <ArticleTitle title={article.title} />
@@ -41,7 +41,7 @@ export default function InsightsPage() {
                   {article.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-cyan-900/50 bg-cyan-950/30 px-2 py-0.5 text-[10px] text-cyan-300"
+                      className="rounded border border-brand-900/50 bg-brand-950/30 px-2 py-0.5 text-[10px] text-brand-300"
                     >
                       {tag}
                     </span>
@@ -50,7 +50,7 @@ export default function InsightsPage() {
               </div>
               <Link
                 href={`/insights/${article.slug}`}
-                className="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 group-hover:gap-3 transition-all"
+                className="inline-flex items-center gap-2 text-xs font-mono font-bold text-brand-400 group-hover:gap-3 transition-all"
               >
                 Read the article <ArrowRight size={12} aria-hidden="true" />
               </Link>

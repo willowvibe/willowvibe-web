@@ -1,24 +1,50 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #000000;
-  --color-foreground: #eaeaea;
-  --color-primary: #00f0ff;
-  --color-secondary: #7000ff;
-  --color-surface: #111111;
-  
-  --font-sans: var(--font-geist-sans);
+  --color-background: #0a120e;
+  --color-foreground: #e8f3ec;
+  --color-primary: #7fd8a8;
+  --color-secondary: #e0a13a;
+  --color-surface: #111c16;
+  --color-black: #0a120e;
+
+  --color-brand-50: #ebf9f2;
+  --color-brand-100: #d8f3e5;
+  --color-brand-200: #b1e7ca;
+  --color-brand-300: #8adbb0;
+  --color-brand-400: #63cf95;
+  --color-brand-500: #3cc37b;
+  --color-brand-600: #309c62;
+  --color-brand-700: #24754a;
+  --color-brand-800: #184e31;
+  --color-brand-900: #0c2719;
+  --color-brand-950: #06140c;
+
+  --color-accent-50: #fcf4e9;
+  --color-accent-100: #f8ead3;
+  --color-accent-200: #f1d5a7;
+  --color-accent-300: #eac07b;
+  --color-accent-400: #e3aa4f;
+  --color-accent-500: #dd9522;
+  --color-accent-600: #b0771c;
+  --color-accent-700: #845a15;
+  --color-accent-800: #583c0e;
+  --color-accent-900: #2c1e07;
+  --color-accent-950: #160f03;
+
+  --font-sans: 'Satoshi', system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
+  --font-display: 'Clash Display', 'Satoshi', system-ui, sans-serif;
 
   --animate-glow: glow 2s ease-in-out infinite alternate;
   --animate-float: float 6s ease-in-out infinite;
   
   @keyframes glow {
     from {
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2), 0 0 20px rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 10px rgba(127, 216, 168, 0.2), 0 0 20px rgba(127, 216, 168, 0.2);
     }
     to {
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.6), 0 0 30px rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 20px rgba(127, 216, 168, 0.6), 0 0 30px rgba(127, 216, 168, 0.4);
     }
   }
 
@@ -36,20 +62,25 @@
 }
 
 :root {
-  --background: #000000;
-  --foreground: #eaeaea;
+  --background: #0a120e;
+  --foreground: #e8f3ec;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), sans-serif;
+  font-family: 'Satoshi', system-ui, sans-serif;
   overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Clash Display', 'Satoshi', system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 /* Base futuristic utilities */
 .glass {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(17, 28, 22, 0.5);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -58,31 +89,31 @@ body {
 /* Fixed navbar: near-opaque so page text never shows through, even where
    backdrop-filter is not rendered. */
 .nav-solid {
-  background: rgba(0, 0, 0, 0.88);
+  background: rgba(10, 18, 14, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .glass-panel {
-  background: linear-gradient(145deg, rgba(10,10,10,0.8) 0%, rgba(0, 0, 0,0.9) 100%);
+  background: linear-gradient(145deg, rgba(17,28,22,0.8) 0%, rgba(10,18,14,0.9) 100%);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(127, 216, 168, 0.1);
   border-radius: 1rem;
 }
 
 .glow-text {
-  text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+  text-shadow: 0 0 15px rgba(127, 216, 168, 0.6);
 }
 
 .glow-border {
-  border: 1px solid rgba(0, 240, 255, 0.2);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.05) inset;
+  border: 1px solid rgba(127, 216, 168, 0.2);
+  box-shadow: 0 0 15px rgba(127, 216, 168, 0.05) inset;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .glow-border:hover {
-  border-color: rgba(0, 240, 255, 0.8);
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.3) inset, 0 0 25px rgba(0, 240, 255, 0.3);
+  border-color: rgba(127, 216, 168, 0.8);
+  box-shadow: 0 0 25px rgba(127, 216, 168, 0.3) inset, 0 0 25px rgba(127, 216, 168, 0.3);
   transform: translateY(-5px);
 }
 
@@ -91,7 +122,7 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #0a120e;
 }
 ::-webkit-scrollbar-thumb {
   background: #222;
@@ -102,15 +133,15 @@ body {
 }
 
 html, body, #__next {
-  background-color: #000000 !important;
+  background-color: #0a120e !important;
 }
 
 .bg-neutral-950 {
-  background-color: #000000 !important;
+  background-color: #0a120e !important;
 }
 
 .bg-neutral-900 {
-  background-color: #0a0a0a !important;
+  background-color: #111c16 !important;
 }
 
 :focus-visible {

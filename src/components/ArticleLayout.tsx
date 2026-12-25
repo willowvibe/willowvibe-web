@@ -27,7 +27,7 @@ export function ArticleTitle({ title }: { title: string }) {
         index % 2 === 1 ? (
           <code
             key={index}
-            className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.9em] text-cyan-200"
+            className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.9em] text-brand-200"
           >
             {part}
           </code>
@@ -149,7 +149,7 @@ export function ArticleLayout({ article, children }: ArticleLayoutProps) {
               {article.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded border border-cyan-900/50 bg-cyan-950/30 px-2 py-0.5 text-[10px] text-cyan-300"
+                  className="rounded border border-brand-900/50 bg-brand-950/30 px-2 py-0.5 text-[10px] text-brand-300"
                 >
                   {tag}
                 </span>
@@ -158,7 +158,7 @@ export function ArticleLayout({ article, children }: ArticleLayoutProps) {
           </div>
         </header>
 
-        <div className="mt-8 text-[15px] md:text-base leading-7 text-gray-300 [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-white md:[&_h2]:text-2xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-white [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mb-1.5 [&_strong]:text-white [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_a]:hover:text-cyan-300 [&_code]:rounded [&_code]:bg-white/10 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:text-cyan-200 [&_pre]:mb-6 [&_pre]:overflow-x-auto [&_pre]:whitespace-pre [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-white/10 [&_pre]:bg-neutral-900 [&_pre]:p-4 [&_pre]:text-xs [&_pre]:leading-relaxed md:[&_pre]:text-sm [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-gray-200">
+        <div className="mt-8 text-[15px] md:text-base leading-7 text-gray-300 [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-white md:[&_h2]:text-2xl [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-white [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mb-1.5 [&_strong]:text-white [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_a]:hover:text-brand-300 [&_code]:rounded [&_code]:bg-white/10 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:text-brand-200 [&_pre]:mb-6 [&_pre]:overflow-x-auto [&_pre]:whitespace-pre [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-white/10 [&_pre]:bg-neutral-900 [&_pre]:p-4 [&_pre]:text-xs [&_pre]:leading-relaxed md:[&_pre]:text-sm [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-gray-200">
           {children}
         </div>
 
@@ -170,7 +170,7 @@ export function ArticleLayout({ article, children }: ArticleLayoutProps) {
             Our{" "}
             <Link
               href={`/services/${article.relatedServiceSlug}`}
-              className="text-primary underline underline-offset-2 hover:text-cyan-300 transition-colors"
+              className="text-primary underline underline-offset-2 hover:text-brand-300 transition-colors"
             >
               {service ? service.name : article.relatedServiceSlug}
             </Link>{" "}
@@ -183,7 +183,7 @@ export function ArticleLayout({ article, children }: ArticleLayoutProps) {
             props={{ location: `insight-${article.slug}` }}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 px-6 py-3 bg-cyan-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm shadow-[0_0_25px_rgba(34,211,238,0.3)]"
+            className="mt-5 inline-flex items-center gap-2 px-6 py-3 bg-brand-400 text-black font-bold rounded-xl hover:scale-105 transition-all text-sm shadow-[0_0_25px_rgba(127, 216, 168,0.3)]"
           >
             Book a 30-minute call <ArrowRight size={15} aria-hidden="true" />
           </TrackedLink>
@@ -198,12 +198,12 @@ export function ArticleLayout({ article, children }: ArticleLayoutProps) {
               <li key={item.slug}>
                 <Link
                   href={`/insights/${item.slug}`}
-                  className="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl border border-white/10 bg-neutral-900 px-5 py-4 hover:border-cyan-400/40 transition-colors"
+                  className="group flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl border border-white/10 bg-neutral-900 px-5 py-4 hover:border-brand-400/40 transition-colors"
                 >
                   <span className="text-sm md:text-base font-semibold text-white leading-snug">
                     <ArticleTitle title={item.title} />
                   </span>
-                  <span className="inline-flex items-center gap-2 shrink-0 text-[11px] font-mono text-cyan-300">
+                  <span className="inline-flex items-center gap-2 shrink-0 text-[11px] font-mono text-brand-300">
                     {item.readingMinutes} min read
                     <ArrowRight
                       size={12}

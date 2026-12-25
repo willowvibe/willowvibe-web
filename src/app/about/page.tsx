@@ -87,24 +87,24 @@ const THEME: Record<string, {
   gradient: string;
 }> = {
   cyan: {
-    border: "border-cyan-400/60",
+    border: "border-brand-400/60",
     glow: "shadow-[0_0_25px_rgba(34,211,238,0.2)]",
     glowHover: "hover:shadow-[0_0_45px_rgba(34,211,238,0.5)]",
-    badge: "border-cyan-900/50 bg-cyan-950/40",
-    text: "text-cyan-300",
-    bg: "bg-cyan-950/30",
-    arrow: "#22d3ee",
-    gradient: "from-cyan-400 to-blue-400",
+    badge: "border-brand-900/50 bg-brand-950/40",
+    text: "text-brand-300",
+    bg: "bg-brand-950/30",
+    arrow: "#7fd8a8",
+    gradient: "from-brand-400 to-brand-400",
   },
   purple: {
-    border: "border-purple-400/60",
+    border: "border-accent-400/60",
     glow: "shadow-[0_0_25px_rgba(168,85,247,0.2)]",
     glowHover: "hover:shadow-[0_0_45px_rgba(168,85,247,0.5)]",
-    badge: "border-purple-900/50 bg-purple-950/40",
-    text: "text-purple-300",
-    bg: "bg-purple-950/30",
-    arrow: "#a855f7",
-    gradient: "from-purple-400 to-pink-400",
+    badge: "border-accent-900/50 bg-accent-950/40",
+    text: "text-accent-300",
+    bg: "bg-accent-950/30",
+    arrow: "#e0a13a",
+    gradient: "from-accent-400 to-pink-400",
   },
   emerald: {
     border: "border-emerald-400/60",
@@ -114,7 +114,7 @@ const THEME: Record<string, {
     text: "text-emerald-300",
     bg: "bg-emerald-950/30",
     arrow: "#10b981",
-    gradient: "from-emerald-400 to-cyan-400",
+    gradient: "from-emerald-400 to-brand-400",
   },
 };
 
@@ -301,12 +301,12 @@ export default function AboutPage() {
 
         {/* 1. Header */}
         <div className="text-center mb-10 md:mb-16 relative">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-cyan-400/10 rounded-full blur-[80px] -z-10 pointer-events-none animate-pulse" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-400/10 rounded-full blur-[80px] -z-10 pointer-events-none animate-pulse" />
           <motion.h1
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-3xl md:text-6xl font-extrabold tracking-tight mb-3 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
+            className="text-3xl md:text-6xl font-extrabold tracking-tight mb-3 bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent"
           >
             The team behind WillowVibe
           </motion.h1>
@@ -397,10 +397,10 @@ export default function AboutPage() {
         {/* 4. How We Work */}
         <div className="mb-12 md:mb-20">
           <div className="text-center mb-6 md:mb-10">
-            <h2 className="text-xl md:text-3xl font-bold mb-3 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+            <h2 className="text-xl md:text-3xl font-bold mb-3 bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent">
               How we work
             </h2>
-            <div className="h-0.5 w-16 bg-cyan-400 mx-auto" />
+            <div className="h-0.5 w-16 bg-brand-400 mx-auto" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -415,7 +415,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
-                className="p-6 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-400/50 transition-all"
+                className="p-6 rounded-xl bg-white/5 border border-white/10 hover:border-brand-400/50 transition-all"
               >
                 <h3 className="text-lg font-bold mb-2 text-white">{val.title}</h3>
                 <p className="text-gray-300 text-sm leading-relaxed font-light">{val.desc}</p>
@@ -427,7 +427,7 @@ export default function AboutPage() {
       </div>
 
       {/* 6. CTA */}
-      <section className="w-full bg-gradient-to-t from-cyan-950/20 to-transparent py-10 md:py-20 border-t border-white/5 text-center">
+      <section className="w-full bg-gradient-to-t from-brand-950/20 to-transparent py-10 md:py-20 border-t border-white/5 text-center">
         <div className="max-w-2xl mx-auto px-4">
           <h2 className="text-2xl md:text-4xl font-bold mb-3 md:mb-5">Ready to work with us?</h2>
           <p className="text-sm md:text-lg text-gray-400 mb-5 md:mb-8 leading-relaxed">
@@ -440,13 +440,13 @@ export default function AboutPage() {
               props={{ location: "about-cta" }}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 bg-cyan-400 text-black font-bold rounded-lg hover:scale-105 transition-all text-sm md:text-base"
+              className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 bg-brand-400 text-black font-bold rounded-lg hover:scale-105 transition-all text-sm md:text-base"
             >
               Book a 30-minute call <ArrowRight size={16} />
             </TrackedLink>
             <Link
               href="/case-studies"
-              className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 border border-white/15 text-gray-200 font-bold rounded-lg hover:border-cyan-400 hover:text-white transition-all text-sm md:text-base"
+              className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 border border-white/15 text-gray-200 font-bold rounded-lg hover:border-brand-400 hover:text-white transition-all text-sm md:text-base"
             >
               See our case studies
             </Link>
