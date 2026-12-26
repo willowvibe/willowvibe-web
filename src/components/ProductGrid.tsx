@@ -4,236 +4,15 @@ import { useEffect, useState } from "react";
 import { ArrowRight, CheckCircle, Github, Lock, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { PhoneFrame } from "@/components/PhoneFrame";
 import { Reveal } from "@/components/Reveal";
+import { PRODUCTS, type Product, type ProductKind } from "@/lib/products";
 
-type Product = {
-  id: number;
-  name: string;
-  tagline: string;
-  description: string;
-  illustration: string;
-  category: string;
-  badge: string;
-  status: string;
-  statusColor: string;
-  accent: string;
-  border: string;
-  glow: string;
-  titleGradient: string;
-  tagColor: string;
-  ctaColor: string;
-  highlights: string[];
-  tags: string[];
-  cta: { label: string; href: string; github?: boolean } | null;
-};
-
-const PRODUCTS: Product[] = [
-  {
-    id: 1,
-    name: "ObservaKit",
-    tagline: "Data observability for small teams — free, self-hosted, running in under 10 minutes.",
-    description: "ObservaKit gives 1 to 5 person data teams the same observability pillars that enterprise teams rely on — commercial platforms typically charge five figures annually — running entirely on your own infrastructure. No vendor lock-in, no data leaving your systems.",
-    illustration: "/maintain.svg",
-    category: "Data Observability",
-    badge: "Free and Open Source",
-    status: "Live",
-    statusColor: "bg-emerald-500",
-    accent: "from-white/10 to-brand-950/60",
-    border: "border-brand-500/30",
-    glow: "shadow-[0_0_40px_rgba(34,211,238,0.08)]",
-    titleGradient: "from-brand-400 to-brand-400",
-    tagColor: "bg-brand-950/50 border-brand-500/40 text-brand-300",
-    ctaColor: "bg-brand-400 hover:bg-brand-300 text-black",
-    cta: { label: "Get Started", href: "https://github.com/willowvibe/ObservaKit", github: true },
-    highlights: [
-      "Commercial platforms typically charge five figures annually",
-      "Self-hosted so your data never leaves your infrastructure",
-      "Setup in under 10 minutes with Docker",
-      "Slack, Email, Discord, Teams and PagerDuty alerts",
-      "Native dbt integration with no extra packages",
-    ],
-    tags: ["PostgreSQL", "BigQuery", "Snowflake", "MySQL", "Redshift", "DuckDB"],
-  },
-  {
-    id: 2,
-    name: "PipelineProbe",
-    tagline: "Instant data pipeline audit — one command, zero agents.",
-    description: "PipelineProbe is a read-only one-command audit tool that connects to your Airflow, dbt and warehouse stack and produces a single actionable health report with a 0 to 100 score. Perfect for consulting and one-off audits.",
-    illustration: "/pipe.svg",
-    category: "Pipeline Auditing",
-    badge: "Free and Open Source",
-    status: "Live",
-    statusColor: "bg-emerald-500",
-    accent: "from-white/10 to-accent-950/60",
-    border: "border-accent-500/30",
-    glow: "shadow-[0_0_40px_rgba(168,85,247,0.08)]",
-    titleGradient: "from-accent-400 to-pink-400",
-    tagColor: "bg-accent-950/50 border-accent-500/40 text-accent-300",
-    ctaColor: "bg-accent-400 hover:bg-accent-300 text-black",
-    cta: { label: "Get Started", href: "https://github.com/willowvibe/pipelineprobe", github: true },
-    highlights: [
-      "Zero agents so nothing is installed on your stack",
-      "HTML and JSON reports ready for client delivery",
-      "CI quality gate to fail builds on critical issues",
-      "Regression detection with report diff",
-      "Perfect for consulting and one-off audits",
-    ],
-    tags: ["PostgreSQL", "BigQuery", "Snowflake", "Apache Airflow", "dbt Core"],
-  },
-  {
-    id: 3,
-    name: "rag-docs-chatbot",
-    tagline: "Answers from your documents, with the exact page cited.",
-    description: "A retrieval-augmented chatbot over public NIST digital-identity guidelines (SP 800-63B / 800-63-4) that answers with [n] citations to the source page, or says it doesn't know. Built with FastAPI and Postgres pgvector using local BGE embeddings, with optional hybrid search and reranking, and scored on a 40-question evaluation.",
-    illustration: "/ragdocs.webp",
-    category: "AI Document Search",
-    badge: "Free and Open Source",
-    status: "Live",
-    statusColor: "bg-emerald-500",
-    accent: "from-white/10 to-sky-950/60",
-    border: "border-sky-500/30",
-    glow: "shadow-[0_0_40px_rgba(14,165,233,0.08)]",
-    titleGradient: "from-sky-400 to-brand-400",
-    tagColor: "bg-sky-950/50 border-sky-500/40 text-sky-300",
-    ctaColor: "bg-sky-400 hover:bg-sky-300 text-black",
-    cta: { label: "Try the Live Demo", href: "https://rag-docs-chatbot-three.vercel.app" },
-    highlights: [
-      "Every answer cites the source document and page",
-      "Says \"I don't know\" instead of guessing",
-      "87.5% of questions retrieve the right passage in the top 5 (40-question eval)",
-      "Hybrid search and a cross-encoder reranker, switchable by flag",
-      "Self-host with Docker Compose and bring your own model key",
-    ],
-    tags: ["RAG", "pgvector", "FastAPI", "PostgreSQL", "LLM", "Python"],
-  },
-  {
-    id: 8,
-    name: "data-pipeline-template",
-    tagline: "A client data project, generated in one command.",
-    description: "A Copier template that renders a working pipeline: Open-Meteo ingestion with raw JSON kept for replay, idempotent loads into DuckDB or Postgres, dbt models with tests and source freshness, and optional Airflow 3.4 where astronomer-cosmos turns every dbt model into its own task. Generated projects ship with ruff, sqlfluff, pre-commit, Docker Compose and their own GitHub Actions workflow.",
-    illustration: "/dpt.webp",
-    category: "Data Pipeline Template",
-    badge: "Free and Open Source",
-    status: "v1.0.0",
-    statusColor: "bg-emerald-500",
-    accent: "from-white/10 to-amber-950/60",
-    border: "border-amber-500/30",
-    glow: "shadow-[0_0_40px_rgba(245,158,11,0.08)]",
-    titleGradient: "from-amber-400 to-orange-400",
-    tagColor: "bg-amber-950/50 border-amber-500/40 text-amber-300",
-    ctaColor: "bg-amber-400 hover:bg-amber-300 text-black",
-    cta: { label: "Watch the Demo", href: "https://willowvibe.github.io/data-pipeline-template/#demo" },
-    highlights: [
-      "All four DuckDB/Postgres × none/Airflow combinations rendered and run in CI",
-      "Real Airflow stack test: make up must finish every DAG run",
-      "Offline mode with a recorded API fixture — tests and demos need no network",
-      "copier update brings template fixes into existing projects",
-    ],
-    tags: ["Copier", "dbt Core", "DuckDB", "PostgreSQL", "Apache Airflow"],
-  },
-  {
-    id: 4,
-    name: "plm-bom-pipeline",
-    tagline: "PLM exports to tested BOM and change-control analytics in one command.",
-    description: "A synthetic bicycle manufacturer's PLM data (parts, revisions, five-level BOMs, ECR → ECO → ECN change control) generated deterministically and modelled by dbt on DuckDB into seven tested marts, with a self-contained HTML report.",
-    illustration: "/analytics.svg",
-    category: "PLM Analytics",
-    badge: "Free and Open Source",
-    status: "Live",
-    statusColor: "bg-emerald-500",
-    accent: "from-white/10 to-brand-950/60",
-    border: "border-brand-500/30",
-    glow: "shadow-[0_0_40px_rgba(20,184,166,0.08)]",
-    titleGradient: "from-brand-400 to-emerald-400",
-    tagColor: "bg-brand-950/50 border-brand-500/40 text-brand-300",
-    ctaColor: "bg-brand-400 hover:bg-brand-300 text-black",
-    cta: { label: "Get Started", href: "https://github.com/willowvibe/plm-bom-pipeline", github: true },
-    highlights: [
-      "Recursive BOM explosion with cost and weight rollups",
-      "ECO cycle times and cross-product change impact",
-      "195 data-quality checks; seeded defects each fail one named test",
-      "PLM to ERP BOM reconciliation",
-      "Static report and dbt docs — no server to run",
-    ],
-    tags: ["dbt", "DuckDB", "Python", "PLM", "BOM"],
-  },
-  {
-    id: 5,
-    name: "Doctor App",
-    tagline: "Complete patient management for independent doctors.",
-    description: "Built for doctors who do home visits and clinic consultations. Doctor App gives independent practitioners a clean, fast way to manage patient records, track vitals, log visit notes, store documents and maintain full history across every patient interaction. Authentication and backend fully maintained by WillowVibe.",
-    illustration: "/doctor.svg",
-    category: "Healthcare Technology",
-    badge: "App we built",
-    status: "In Development",
-    statusColor: "bg-amber-500",
-    accent: "from-emerald-950/40 to-black",
-    border: "border-emerald-500/30",
-    glow: "shadow-[0_0_40px_rgba(16,185,129,0.08)]",
-    titleGradient: "from-emerald-400 to-brand-400",
-    tagColor: "bg-emerald-950/50 border-emerald-500/40 text-emerald-300",
-    ctaColor: "bg-emerald-400 hover:bg-emerald-300 text-black",
-    cta: null,
-    highlights: [
-      "Patient records with full visit history",
-      "Vitals tracking and document uploads",
-      "Clinic and home visit management",
-      "Secure authentication for every practitioner",
-      "Multi-platform support on web and mobile",
-      "Backend infrastructure maintained by WillowVibe",
-    ],
-    tags: ["Healthcare", "Multi-platform", "Authentication", "Backend", "Mobile"],
-  },
-  {
-    id: 6,
-    name: "Cosmic Saju",
-    tagline: "Korean Four Pillars readings, reviewed by a person.",
-    description: "A web app that calculates a Korean Saju (Four Pillars) birth chart, gives a free snapshot, and sells paid reports that a human reviews before delivery. Built and maintained by WillowVibe.",
-    illustration: "/cosmicsaju.webp",
-    category: "Astrology Web App",
-    badge: "App we built",
-    status: "Live",
-    statusColor: "bg-emerald-500",
-    accent: "from-accent-950/40 to-black",
-    border: "border-accent-500/30",
-    glow: "shadow-[0_0_40px_rgba(139,92,246,0.08)]",
-    titleGradient: "from-accent-400 to-amber-400",
-    tagColor: "bg-accent-950/50 border-accent-500/40 text-accent-300",
-    ctaColor: "bg-accent-400 hover:bg-accent-300 text-black",
-    cta: { label: "Visit Site", href: "https://www.cosmicsaju.com" },
-    highlights: [
-      "Free Saju (Four Pillars) birth chart snapshot",
-      "Paid in-depth reports reviewed by a person",
-      "Built and maintained by WillowVibe",
-      "Live web app at cosmicsaju.com",
-    ],
-    tags: ["Web App", "Astrology", "Korean Saju"],
-  },
-  {
-    id: 7,
-    name: "Dikshithra Atelier",
-    tagline: "Online store for everyday ethnic and office wear.",
-    description: "An e-commerce storefront for kurtis, kurti sets, salwars and office wear. Built by WillowVibe.",
-    illustration: "/dikshithra.webp",
-    category: "E-commerce",
-    badge: "App we built",
-    status: "Live",
-    statusColor: "bg-emerald-500",
-    accent: "from-rose-950/40 to-black",
-    border: "border-rose-500/30",
-    glow: "shadow-[0_0_40px_rgba(244,63,94,0.08)]",
-    titleGradient: "from-rose-400 to-pink-400",
-    tagColor: "bg-rose-950/50 border-rose-500/40 text-rose-300",
-    ctaColor: "bg-rose-400 hover:bg-rose-300 text-black",
-    cta: { label: "Visit Store", href: "https://dikshithra.com" },
-    highlights: [
-      "Kurtis, kurti sets, salwars and office wear",
-      "Responsive e-commerce storefront",
-      "Built by WillowVibe",
-      "Live store at dikshithra.com",
-    ],
-    tags: ["E-commerce", "Web", "Client Work"],
-  },
+const FILTERS: { value: ProductKind | "all"; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "mobile", label: "Mobile apps" },
+  { value: "web", label: "Web apps" },
+  { value: "data", label: "Data & AI tools" },
 ];
 
 function ProductCard({
@@ -246,14 +25,10 @@ function ProductCard({
   onSelect: (product: Product) => void;
 }) {
   const isSvg = product.illustration.endsWith(".svg");
-  return (
-    <Reveal delay={delay} className="h-full">
-      <button
-        type="button"
-        onClick={() => onSelect(product)}
-        aria-label={`Open details for ${product.name}`}
-        className={`group relative flex flex-col w-full h-full text-left rounded-2xl bg-neutral-900 border ${product.border} ${product.glow} transition-all duration-500 overflow-hidden hover:-translate-y-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400`}
-      >
+  const className = `group relative flex flex-col w-full h-full text-left rounded-2xl bg-neutral-900 border ${product.border} ${product.glow} transition-all duration-500 overflow-hidden hover:-translate-y-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-400`;
+
+  const content = (
+    <>
         {/* Status badge */}
         <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 px-2 py-1 rounded-full bg-black/60 border border-white/10 text-[10px] font-mono text-gray-300">
           <div className={`w-1.5 h-1.5 rounded-full ${product.statusColor} ${product.status === "In Development" ? "animate-pulse" : ""}`} />
@@ -267,14 +42,22 @@ function ProductCard({
 
         {/* Illustration area */}
         <div className={`w-full flex items-center justify-center p-6 bg-gradient-to-br ${product.accent} border-b border-white/5`}>
-          <Image
-            src={product.illustration}
-            alt={product.name}
-            width={128}
-            height={128}
-            unoptimized={isSvg}
-            className="w-32 h-32 object-contain group-hover:scale-105 transition-transform duration-500"
-          />
+          {product.slug ? (
+            <div className="h-32 w-40 overflow-hidden">
+              <PhoneFrame className="mx-auto w-32 rounded-[1.25rem] p-1 [&>div]:rounded-[1rem]">
+                <Image src={product.illustration} alt="" fill sizes="128px" unoptimized className="object-cover" />
+              </PhoneFrame>
+            </div>
+          ) : (
+            <Image
+              src={product.illustration}
+              alt={product.name}
+              width={128}
+              height={128}
+              unoptimized={isSvg}
+              className="w-32 h-32 object-contain group-hover:scale-105 transition-transform duration-500"
+            />
+          )}
         </div>
 
         {/* Content */}
@@ -293,14 +76,32 @@ function ProductCard({
           <span
             className={`mt-2 flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-xl border-2 ${product.tagColor} group-hover:scale-105 transition-all duration-300 w-full justify-center`}
           >
-            <span>Explore Product</span>
+            <span>{product.slug ? "Try the demo" : "Explore Product"}</span>
             <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
           </span>
         </div>
 
         {/* Bottom glow line */}
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-400/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-      </button>
+    </>
+  );
+
+  return (
+    <Reveal delay={delay} className="h-full">
+      {product.slug ? (
+        <Link href={`/products/${product.slug}`} aria-label={`Try the ${product.name} demo`} className={className}>
+          {content}
+        </Link>
+      ) : (
+        <button
+          type="button"
+          onClick={() => onSelect(product)}
+          aria-label={`Open details for ${product.name}`}
+          className={className}
+        >
+          {content}
+        </button>
+      )}
     </Reveal>
   );
 }
@@ -316,6 +117,8 @@ function ProductSection({
   products: Product[];
   onSelect: (product: Product) => void;
 }) {
+  if (products.length === 0) return null;
+
   return (
     <section className="mb-16 md:mb-20">
       <div className="mb-6 md:mb-8">
@@ -350,6 +153,8 @@ function ProductSection({
 
 export function ProductGrid() {
   const [selected, setSelected] = useState<Product | null>(null);
+  const [filter, setFilter] = useState<ProductKind | "all">("all");
+  const visible = filter === "all" ? PRODUCTS : PRODUCTS.filter((product) => product.kinds.includes(filter));
 
   useEffect(() => {
     if (!selected) return;
@@ -367,11 +172,29 @@ export function ProductGrid() {
 
   return (
     <>
+      <div role="group" aria-label="Filter products" className="mb-10 flex flex-wrap justify-center gap-2 md:mb-12">
+        {FILTERS.map(({ value, label }) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={filter === value}
+            onClick={() => setFilter(value)}
+            className={`min-h-11 rounded-full border px-5 text-sm font-bold transition-colors ${
+              filter === value
+                ? "border-brand-400 bg-brand-400 text-black"
+                : "border-white/15 text-gray-300 hover:border-white/40 hover:text-white"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       {/* Open-source tools */}
       <ProductSection
         title="Open-source tools"
         subtitle="Free, self-hostable tools we build and maintain in the open."
-        products={PRODUCTS.filter((product) => product.badge === "Free and Open Source")}
+        products={visible.filter((product) => product.badge === "Free and Open Source")}
         onSelect={setSelected}
       />
 
@@ -380,7 +203,7 @@ export function ProductGrid() {
       <ProductSection
         title="Other apps we've built"
         subtitle="Web and mobile apps we've designed, built and run, beyond our data work."
-        products={PRODUCTS.filter((product) => product.badge !== "Free and Open Source")}
+        products={visible.filter((product) => product.badge !== "Free and Open Source")}
         onSelect={setSelected}
       />
 

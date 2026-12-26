@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const title = "Products";
 const description =
-  "Open-source data and AI tools from WillowVibe Data Synapse: ObservaKit, PipelineProbe, rag-docs-chatbot, data-pipeline-template and plm-bom-pipeline, plus other apps we have built.";
+  "Open-source data and AI tools from WillowVibe Data Synapse: ObservaKit, PipelineProbe, rag-docs-chatbot, data-pipeline-template and plm-bom-pipeline, plus other apps we have built, with a guided tour of Construction Ledger.";
 
 export const metadata: Metadata = {
   title,
