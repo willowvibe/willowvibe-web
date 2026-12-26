@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SERVICES } from "@/lib/services";
 import { ARTICLES } from "@/lib/insights";
+import { PRODUCTS } from "@/lib/products";
 
 const SITE_URL = "https://www.willowvibe.com";
 
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/insights",
     ...ARTICLES.map((article) => `/insights/${article.slug}`),
     "/products",
+    ...PRODUCTS.flatMap((product) => (product.slug ? [`/products/${product.slug}`] : [])),
     "/work-with-us",
     "/about",
     "/contact",

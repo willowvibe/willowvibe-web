@@ -1,7 +1,12 @@
 import { ArrowRight, Star } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { PhoneFrame } from "@/components/PhoneFrame";
 import { ProductGrid } from "@/components/ProductGrid";
 import { Reveal } from "@/components/Reveal";
+import { PRODUCTS } from "@/lib/products";
+
+const FEATURED = PRODUCTS.find((product) => product.slug);
 
 export default function ProductsPage() {
   return (
@@ -28,6 +33,30 @@ export default function ProductsPage() {
             </div>
           </div>
         </div>
+
+        {FEATURED && (
+          <section className="mb-14 flex flex-col items-center gap-8 overflow-hidden rounded-3xl border border-brand-400/20 bg-neutral-900 px-6 pt-10 md:mb-16 md:flex-row md:justify-between md:gap-12 md:px-14 md:pt-0">
+            <div className="max-w-md text-center md:py-14 md:text-left">
+              <h2 className="text-2xl font-extrabold tracking-tight md:text-4xl">
+                Try {FEATURED.name} in your browser
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-gray-300 md:text-base">
+                Tap through a guided tour of the Android app. Nothing to install.
+              </p>
+              <Link
+                href={`/products/${FEATURED.slug}`}
+                className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-400 px-6 text-sm font-bold text-black transition-colors hover:bg-brand-300"
+              >
+                Try the demo <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="h-72 w-56 shrink-0 overflow-hidden md:mt-12 md:h-80 md:w-60">
+              <PhoneFrame>
+                <Image src={FEATURED.illustration} alt="" fill sizes="240px" unoptimized className="object-cover" />
+              </PhoneFrame>
+            </div>
+          </section>
+        )}
 
         <ProductGrid />
 
