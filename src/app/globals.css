@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Arial rescaled to the web fonts' metrics to avoid layout shift on font load */
+@font-face { font-family: 'Satoshi Fallback'; font-style: normal; font-weight: 400 500; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans'), local('Arimo'); size-adjust: 98.18%; ascent-override: 102.87%; descent-override: 24.44%; line-gap-override: 10.19%; }
+@font-face { font-family: 'Satoshi Fallback'; font-style: normal; font-weight: 600 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'); size-adjust: 96.79%; ascent-override: 104.35%; descent-override: 24.8%; line-gap-override: 10.33%; }
+@font-face { font-family: 'Clash Display Fallback'; font-style: normal; font-weight: 400 900; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'); size-adjust: 101.23%; ascent-override: 87.92%; descent-override: 24.7%; line-gap-override: 8.89%; }
+
 @theme inline {
   --color-background: #0a120e;
   --color-foreground: #e8f3ec;
@@ -32,9 +37,9 @@
   --color-accent-900: #2c1e07;
   --color-accent-950: #160f03;
 
-  --font-sans: 'Satoshi', system-ui, sans-serif;
+  --font-sans: 'Satoshi', 'Satoshi Fallback', system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-display: 'Clash Display', 'Satoshi', system-ui, sans-serif;
+  --font-display: 'Clash Display', 'Clash Display Fallback', 'Satoshi', 'Satoshi Fallback', system-ui, sans-serif;
 
   --animate-glow: glow 2s ease-in-out infinite alternate;
   --animate-float: float 6s ease-in-out infinite;
@@ -69,12 +74,12 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Satoshi', system-ui, sans-serif;
+  font-family: 'Satoshi', 'Satoshi Fallback', system-ui, sans-serif;
   overflow-x: hidden;
 }
 
 h1, h2, h3 {
-  font-family: 'Clash Display', 'Satoshi', system-ui, sans-serif;
+  font-family: 'Clash Display', 'Clash Display Fallback', 'Satoshi', 'Satoshi Fallback', system-ui, sans-serif;
   letter-spacing: -0.01em;
 }
 
