@@ -183,7 +183,6 @@ function BubbleCard({ member, size = "md" }: { member: TeamMember; size?: "md" |
     <>
       <motion.button
         type="button"
-        aria-label={`View bio for ${member.name}`}
         animate={{ y: [0, -14, 0] }}
         transition={{
           duration: member.floatDuration,
@@ -213,9 +212,9 @@ function BubbleCard({ member, size = "md" }: { member: TeamMember; size?: "md" |
               className={`w-12 h-12 rounded-full object-cover border ${t.border}`}
             />
           )}
-          <h3 className="text-white font-extrabold text-xs md:text-sm leading-tight">
+          <h2 className="text-white font-extrabold text-xs md:text-sm leading-tight">
             {member.name.split(" ").slice(0, 2).join(" ")}
-          </h3>
+          </h2>
           <p className={`text-[10px] md:text-xs font-bold bg-gradient-to-r ${t.gradient} bg-clip-text text-transparent`}>
             {member.role}
           </p>
